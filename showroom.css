@@ -23,3 +23,4 @@ dialog{color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:0
 @media(max-width:610px){.hero{min-height:0;padding-top:25px}.hero h1{font-size:clamp(2.7rem,12vw,4.7rem)}.hero-image{height:270px}.cards,#applied .cards{gap:9px}.product-text{padding:9px}.group+.group{margin-top:37px}.screen.feature-art{aspect-ratio:4/5}.mast-row nav{gap:8px 14px}.course-title{gap:4px}.course-title strong{text-wrap:pretty}}
 
 .hero-image img{object-position:50% 0}
+.creation-credit{color:var(--muted);font-size:.84rem;margin:-7px 0 12px}

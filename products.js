@@ -48,6 +48,24 @@ const workGroups = [
     "note": "每个都可以直接试用。",
     "items": [
       {
+        "id": "web-motion-recipes",
+        "title": "动效配方｜五种交互实操",
+        "note": "分别试滚动镜头、指针追光、开关反馈、Anime.js 回弹和流光描边。",
+        "type": "web",
+        "url": "demos/motion-recipes.html",
+        "image": "art/preview-motion-recipes.jpg",
+        "action": "试五种动效"
+      },
+      {
+        "id": "web-night-beacon",
+        "title": "夜航信标｜分层动效网站",
+        "note": "切换海岸的晨昏、重播灯塔开场，点击节点查看进湾路线。",
+        "type": "web",
+        "url": "demos/night-beacon.html",
+        "image": "art/preview-night-beacon.jpg",
+        "action": "体验航标页"
+      },
+      {
         "id": "web-motion-exhibit",
         "title": "材质之间｜网页动效展览",
         "note": "滚动联动首屏。用按钮、方向键或拖动切换海报材质。",
@@ -634,6 +652,29 @@ const videoGroups = [
     ]
   },
   {
+    "id": "project-2d-story",
+    "title": "2D 叙事动画",
+    "note": "水浒故事与历史人物，采用二维动画组织叙事。",
+    "items": [
+      {
+        "id": "video-qin-ming",
+        "title": "上梁山档案｜秦明",
+        "note": "水浒 108 好汉系列 · 秦明样片。",
+        "type": "video",
+        "image": "video/qin-ming.jpg",
+        "url": "video/qin-ming.mp4"
+      },
+      {
+        "id": "video-xin-qiji",
+        "title": "辛弃疾｜金营缚安国",
+        "note": "历史人物叙事 · 叙事男声配音试片。",
+        "type": "video",
+        "image": "video/xin-qiji.jpg",
+        "url": "video/xin-qiji.mp4"
+      }
+    ]
+  },
+  {
     "id": "project-workbuddy",
     "title": "WorkBuddy 办公实战系列",
     "note": "Claude 版 · 横版实机教学",
@@ -690,15 +731,23 @@ const videoGroups = [
   {
     "id": "project-axin",
     "title": "阿信的 AI 世界",
-    "note": "Claude Cowork 剪辑流程 · 真人口播",
+    "note": "真人出镜口播与主题实操。",
     "items": [
       {
-        "id": "video-axin-claude-first",
-        "title": "四个 AI Skill",
-        "note": "真人口播、对照卡片与工具展示。选自首条成片 v2。",
+        "id": "video-axin-ask-ai",
+        "title": "别再这样问 AI 了",
+        "note": "第十六期。用真人口播解释怎样给 AI 一个可执行的问题。",
         "type": "video",
-        "image": "video/axin-claude-first.jpg",
-        "url": "video/axin-claude-first.mp4"
+        "image": "video/axin-ask-ai.jpg",
+        "url": "video/axin-ask-ai.mp4"
+      },
+      {
+        "id": "video-axin-build-web",
+        "title": "一句话让 AI 做个网页",
+        "note": "第十七期。真人口播结合网页制作演示。",
+        "type": "video",
+        "image": "video/axin-build-web.jpg",
+        "url": "video/axin-build-web.mp4"
       }
     ]
   },

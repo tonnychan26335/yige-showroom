@@ -33,14 +33,15 @@ function card(entry) {
   return '<article class="product">'+visual+'<div class="product-text"><h4>'+entry.title+'</h4><p>'+entry.note+'</p><div class="actions">'+primary+
     (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选此样式','choose',entry.id,'choose')+'</div></div></article>';
 }
-function render(groups, jumps, sections) {
+const videoCredit = '选题、口播、剪辑、成片与发布均由本人完成。';
+function render(groups, jumps, sections, credit = '') {
   document.getElementById(jumps).innerHTML=groups.map(g=>'<a href="#'+g.id+'">'+g.title+'</a>').join('');
   document.getElementById(sections).innerHTML=groups.map(g=>'<section class="group" id="'+g.id+'"><h3>'+g.title+'</h3>'+
-    (g.note?'<p class="group-note">'+g.note+'</p>':'')+'<div class="cards">'+g.items.map(card).join('')+'</div></section>').join('');
+    (g.note?'<p class="group-note">'+g.note+'</p>':'')+(credit?'<p class="creation-credit">'+credit+'</p>':'')+'<div class="cards">'+g.items.map(card).join('')+'</div></section>').join('');
 }
 function openPreview(entry) {
   document.querySelector('#preview-title').textContent=entry.title;
-  document.querySelector('#preview-note').textContent=entry.note;
+  document.querySelector('#preview-note').textContent=entry.note+(entry.type==='video'?' '+videoCredit:'');
   if (entry.type === 'video') {
     previewMedia.innerHTML='<video controls playsinline preload="metadata" poster="'+entry.image+'" src="'+entry.url+'"></video>';
   } else {
@@ -85,7 +86,7 @@ document.querySelector('#copy-request').addEventListener('click',async()=>{
 });
 
 render(workGroups,'work-jumps','work-sections');
-render(videoGroups,'video-jumps','video-sections');
+render(videoGroups,'video-jumps','video-sections',videoCredit);
 const observer = new ResizeObserver(records=>{
   for(const record of records) {
     const frame=record.target.querySelector('iframe');
