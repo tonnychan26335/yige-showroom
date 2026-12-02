@@ -70,6 +70,33 @@ const workGroups = [
     "note": "每个都可以直接试用。",
     "items": [
       {
+        "id": "web-plant-climate-station",
+        "title": "植间气候站",
+        "note": "植物养护仪表盘。切换盆栽、日期和趋势指标，观察光照、湿度与生长曲线。读数为模拟数据。",
+        "type": "web",
+        "url": "demos/plant-climate-station.html",
+        "image": "art/preview-plant-climate-station.jpg",
+        "action": "体验植物仪表盘"
+      },
+      {
+        "id": "web-tidal-specimen",
+        "title": "潮汐标本室",
+        "note": "旋转玻璃标本、切换 26 个潮名，也可用编号抽取可重复的摄影方案。",
+        "type": "web",
+        "url": "demos/tidal-specimen.html",
+        "image": "art/preview-tidal-specimen.jpg",
+        "action": "体验潮汐标本"
+      },
+      {
+        "id": "web-refraction-room",
+        "title": "折射室",
+        "note": "在浏览器里旋转几何体、切换材质和光线。支持拖动与键盘。",
+        "type": "web",
+        "url": "demos/refraction-room.html",
+        "image": "art/preview-refraction-room.jpg",
+        "action": "体验 3D 材质"
+      },
+      {
         "id": "web-motion-recipes",
         "title": "动效配方｜五种交互实操",
         "note": "分别试滚动镜头、指针追光、开关反馈、Anime.js 回弹和流光描边。",
@@ -155,8 +182,17 @@ const workGroups = [
   {
     "id": "ppt",
     "title": "PPT",
-    "note": "每套含四页，可预览 PDF 或下载可编辑文件。",
+    "note": "可预览 PDF 或下载可编辑 PPTX。",
     "items": [
+      {
+        "id": "ppt-showroom-review",
+        "title": "展厅改版阶段复盘",
+        "note": "五页可编辑汇报。用示例数据梳理改版目标、修改依据与下一阶段安排。",
+        "image": "decks/showroom-review.png",
+        "url": "decks/showroom-review.pptx",
+        "preview": "decks/showroom-review.pdf",
+        "type": "ppt"
+      },
       {
         "id": "ppt-event-review",
         "title": "沿岸影像社活动复盘",
@@ -380,6 +416,30 @@ const workGroups = [
     "title": "产品视觉",
     "items": [
       {
+        "id": "design-rain-photo-cards",
+        "galleryLabel": "切换原图对照",
+        "title": "雨夜摄影图卡",
+        "note": "三张竖版图卡，用同一场景讲冷暖调色、反射和拍摄清单。",
+        "type": "art",
+        "cls": "photo",
+        "image": "art/rain-photo-cards-cover.jpg",
+        "action": "查看原图对照",
+        "gallery": [
+          {
+            "label": "封面",
+            "image": "art/rain-photo-cards-cover.jpg"
+          },
+          {
+            "label": "冷暖对照",
+            "image": "art/rain-photo-cards-contrast.jpg"
+          },
+          {
+            "label": "拍法清单",
+            "image": "art/rain-photo-cards-checklist.jpg"
+          }
+        ]
+      },
+      {
         "id": "design-coffee",
         "title": "栖潮咖啡品牌视觉",
         "note": "原创标识、四色配色、两款包装和品牌物料效果图。",
@@ -458,6 +518,74 @@ const workGroups = [
     "id": "photo",
     "title": "写真与分镜",
     "items": [
+      {
+        "id": "photo-rain-station-color",
+        "galleryLabel": "切换原图对照",
+        "title": "雨夜车站的冷暖调色",
+        "note": "同一张原创雨夜场景做暖胶片和冷夜景两版，保留车站灯光与地面反射。",
+        "type": "art",
+        "cls": "photo",
+        "image": "art/rain-station-color-study.jpg",
+        "action": "查看原图对照",
+        "gallery": [
+          {
+            "label": "总览",
+            "image": "art/rain-station-color-study.jpg"
+          },
+          {
+            "label": "原图",
+            "image": "art/rain-station-original.jpg"
+          },
+          {
+            "label": "暖胶片",
+            "image": "art/rain-station-warm.jpg"
+          },
+          {
+            "label": "冷夜景",
+            "image": "art/rain-station-cool.jpg"
+          }
+        ]
+      },
+      {
+        "id": "photo-six-camera-looks",
+        "galleryLabel": "切换原图对照",
+        "title": "同一画面的六种相机风格",
+        "note": "一张原创底图模拟口袋 CCD、宝丽来和四种胶片，查看颗粒与色调的差别。",
+        "type": "art",
+        "cls": "photo",
+        "image": "art/six-camera-looks.jpg",
+        "action": "查看原图对照",
+        "gallery": [
+          {
+            "label": "总览",
+            "image": "art/six-camera-looks.jpg"
+          },
+          {
+            "label": "口袋 CCD",
+            "image": "art/camera-look-ccd.jpg"
+          },
+          {
+            "label": "宝丽来 600",
+            "image": "art/camera-look-polaroid.jpg"
+          },
+          {
+            "label": "Pro 400H",
+            "image": "art/camera-look-400h.jpg"
+          },
+          {
+            "label": "Portra 400",
+            "image": "art/camera-look-portra.jpg"
+          },
+          {
+            "label": "CineStill 800T",
+            "image": "art/camera-look-800t.jpg"
+          },
+          {
+            "label": "Tri-X 400",
+            "image": "art/camera-look-trix.jpg"
+          }
+        ]
+      },
       {
         "id": "photo-neon",
         "title": "深夜洗衣店",
@@ -832,6 +960,54 @@ const videoGroups = [
           "demos/seedance-y2k.html",
           "看提示词"
         ]
+      }
+    ]
+  },
+  {
+    "id": "project-reference-films",
+    "title": "参考实操｜视频小样",
+    "note": "按不同的生成与剪辑流程制作的原创样片。",
+    "credit": "各片的制作方式见作品说明。",
+    "items": [
+      {
+        "id": "video-last-lighthouse",
+        "title": "最后一座灯塔",
+        "note": "21 秒四镜短片。原创场景、合成旁白与风浪声，由 OpenMontage 完成合成。",
+        "type": "video",
+        "image": "video/last-lighthouse.jpg",
+        "url": "video/last-lighthouse.mp4"
+      },
+      {
+        "id": "video-pink-radio",
+        "title": "粉色电台｜时装短片",
+        "note": "15 秒 MiniMax H3 时装短片，包含换装、平面排版与独立配乐。",
+        "type": "video",
+        "image": "video/pink-radio.jpg",
+        "url": "video/pink-radio.mp4"
+      },
+      {
+        "id": "video-same-rain-auto-edit",
+        "title": "同一场雨｜自动粗剪与字幕",
+        "note": "三段合成口播经自动去静音、时间轴重排和字幕生成，剪成 12.6 秒片段。",
+        "type": "video",
+        "image": "video/same-rain-auto-edit.jpg",
+        "url": "video/same-rain-auto-edit.mp4"
+      },
+      {
+        "id": "video-rain-arrival",
+        "title": "雨到站｜调色与换装转场",
+        "note": "同一机位切换冷暖调色与外套，展示场景连续性。",
+        "type": "video",
+        "image": "video/rain-arrival.jpg",
+        "url": "video/rain-arrival.mp4"
+      },
+      {
+        "id": "video-tideline-code-motion",
+        "title": "潮线｜纯代码卡点",
+        "note": "6 秒横版动效，用代码逐帧绘制海潮、排版与节拍变化。",
+        "type": "video",
+        "image": "video/tideline-code-motion.jpg",
+        "url": "video/tideline-code-motion.mp4"
       }
     ]
   }

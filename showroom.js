@@ -34,6 +34,9 @@ function card(entry,groupId) {
     (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选参考','choose',entry.id,'choose')+'</div></div></article>';
 }
 const videoCredit = '选题、口播、剪辑、成片与发布均由本人完成。';
+const videoCredits = new Map(videoGroups.flatMap(group =>
+  group.items.map(entry => [entry.id, group.credit ?? videoCredit])
+));
 function render(groups, jumps, sections, credit = '') {
   const type = sections === 'work-sections' ? 'work' : 'video';
   const total = groups.reduce((count, group) => count + group.items.length, 0);
@@ -41,13 +44,14 @@ function render(groups, jumps, sections, credit = '') {
   const all = type === 'work' ? '全部作品' : '全部系列';
   const nav = document.getElementById(jumps);
   nav.innerHTML = collectionLink(root,'all',type,all,total) + groups.map(group=>collectionLink(group.id,group.id,type,group.title,group.items.length)).join('');
-  document.getElementById(sections).innerHTML = groups.map(group => (
-    '<section class="group" id="'+group.id+'"><header class="group-head"><div><h3>'+group.title+'</h3>'+
-    (group.note?'<p class="group-note">'+group.note+'</p>':'')+
-    (credit?'<p class="creation-credit">'+credit+'</p>':'')+
-    '</div><span class="group-count">'+group.items.length+' 件作品</span></header>'+
-    '<div class="cards">'+group.items.map(entry=>card(entry,group.id)).join('')+'</div></section>'
-  )).join('');
+  document.getElementById(sections).innerHTML = groups.map(group => {
+    const groupCredit = group.credit ?? credit;
+    return '<section class="group" id="'+group.id+'"><header class="group-head"><div><h3>'+group.title+'</h3>'+
+      (group.note?'<p class="group-note">'+group.note+'</p>':'')+
+      (groupCredit?'<p class="creation-credit">'+groupCredit+'</p>':'')+
+      '</div><span class="group-count">'+group.items.length+' 件作品</span></header>'+
+      '<div class="cards">'+group.items.map(entry=>card(entry,group.id)).join('')+'</div></section>';
+  }).join('');
 }
 
 function collectionLink(anchor,group,type,title,count) {
@@ -60,7 +64,7 @@ function renderScreenshotGallery(entry) {
   const controls = document.createElement('div');
   controls.className = 'screenshot-controls';
   controls.setAttribute('role','group');
-  controls.setAttribute('aria-label','切换实机截图');
+  controls.setAttribute('aria-label',entry.galleryLabel ?? '切换实机截图');
   const fullImage = document.createElement('a');
   fullImage.target = '_blank';
   fullImage.rel = 'noopener';
@@ -90,7 +94,8 @@ function renderScreenshotGallery(entry) {
 
 function openPreview(entry) {
   document.querySelector('#preview-title').textContent=entry.title;
-  document.querySelector('#preview-note').textContent=entry.note+(entry.type==='video'?' '+videoCredit:'');
+  const credit = entry.type === 'video' ? (videoCredits.get(entry.id) ?? videoCredit) : '';
+  document.querySelector('#preview-note').textContent = credit ? entry.note+' '+credit : entry.note;
   if (entry.gallery) {
     renderScreenshotGallery(entry);
   } else if (entry.type === 'video') {
