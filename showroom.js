@@ -35,7 +35,7 @@ function card(entry,groupId) {
 }
 const videoCredit = '选题、口播、剪辑、成片与发布均由本人完成。';
 const videoCredits = new Map(videoGroups.flatMap(group =>
-  group.items.map(entry => [entry.id, group.credit ?? videoCredit])
+  group.items.map(entry => [entry.id, entry.credit ?? group.credit ?? videoCredit])
 ));
 function render(groups, jumps, sections, credit = '') {
   const type = sections === 'work-sections' ? 'work' : 'video';

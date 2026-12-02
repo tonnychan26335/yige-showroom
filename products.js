@@ -54,6 +54,15 @@ const workGroups = [
         ]
       },
       {
+        "id": "project-suno-song-workflow",
+        "title": "Suno 作歌｜《请证明你是你》",
+        "note": "从一段经历写到歌词、曲风和副歌，再把发声节奏剪成歌词 MV。可直接试听原歌。",
+        "type": "web",
+        "url": "demos/suno-song-workflow.html",
+        "image": "video/xiaochen-claude-song.png",
+        "action": "试听并看作歌过程"
+      },
+      {
         "id": "project-voice-demo",
         "title": "克隆配音技术",
         "note": "对比本人原声和同一音色的 AI 配音样片。",
@@ -843,6 +852,19 @@ const videoGroups = [
     "note": "Q 版角色与图解动画",
     "items": [
       {
+        "id": "video-xiaochen-claude-song",
+        "title": "Claude 账号被封的第一天，我写了首歌",
+        "note": "2 分 20 秒横版歌词 MV。账号申诉写成轻快的歌，歌词用代码动画逐词卡点。",
+        "type": "video",
+        "image": "video/xiaochen-claude-song.png",
+        "url": "video/xiaochen-claude-song.mp4",
+        "credit": "选题、动画剪辑与发布由本人完成，歌曲使用 Suno 制作。",
+        "extra": [
+          "demos/suno-song-workflow.html",
+          "看 Suno 作歌案例"
+        ]
+      },
+      {
         "id": "video-xiaochen-02",
         "title": "AI 幻觉五招",
         "note": "将知识点拆成动效图解。",
@@ -969,6 +991,14 @@ const videoGroups = [
     "note": "按不同的生成与剪辑流程制作的原创样片。",
     "credit": "各片的制作方式见作品说明。",
     "items": [
+      {
+        "id": "video-the-witness",
+        "title": "见证人｜The Witness",
+        "note": "30 秒原创哥特悬疑短片。双角色造型、暗光教堂、越肩对手戏和递信转场，声画由本地 MiniMax H3 生成后剪辑。",
+        "type": "video",
+        "image": "video/the-witness.png",
+        "url": "video/the-witness.mp4"
+      },
       {
         "id": "video-last-lighthouse",
         "title": "最后一座灯塔",
