@@ -18,7 +18,7 @@ function card(entry) {
   if (entry.type === 'web' && !entry.image) {
     visual = '<div class="screen iframe"><iframe loading="lazy" src="'+entry.url+'" title="'+entry.title+'页面缩图" tabindex="-1" inert></iframe></div>';
   } else {
-    const cover = '<img src="'+entry.image+'" alt="" loading="lazy" decoding="async">'+(entry.cover?'<span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span>':'');
+    const cover = '<img src="'+entry.image+'" alt="" loading="lazy" decoding="async">'+(entry.cover?'<span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span>':'')+(entry.type==='video'?'<span class="play-hint" aria-hidden="true"></span>':'');
     if (entry.type === 'web' || entry.type === 'ppt') {
       visual = '<a class="screen '+(entry.type==='web'?'photo':'')+'" href="'+(entry.preview||entry.url)+'" target="_blank" rel="noopener" aria-label="打开'+entry.title+'">'+cover+'</a>';
     } else {
@@ -30,8 +30,8 @@ function card(entry) {
   if (entry.type === 'ppt') primary=link('查看 PDF',entry.preview)+link('下载 PPTX',entry.url,'download');
   if (entry.type === 'art') primary=button(entry.action||(entry.cover?'查看封面':'查看原图'),'view',entry.id);
   if (entry.type === 'video') primary=button('播放片段','view',entry.id);
-  return '<article class="product">'+visual+'<div class="product-text"><h4>'+entry.title+'</h4><p>'+entry.note+'</p><div class="actions">'+primary+
-    (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选此样式','choose',entry.id,'choose')+'</div></div></article>';
+  return '<article class="product" data-entry="'+entry.id+'" data-type="'+entry.type+'">'+visual+'<div class="product-text"><h4>'+entry.title+'</h4><p>'+entry.note+'</p><div class="actions">'+primary+
+    (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选参考','choose',entry.id,'choose')+'</div></div></article>';
 }
 const videoCredit = '选题、口播、剪辑、成片与发布均由本人完成。';
 function render(groups, jumps, sections, credit = '') {
@@ -86,43 +86,160 @@ function openPreview(entry) {
   preview.showModal();
 }
 
+
+function renderFeatured() {
+  const featured = [
+    ['web-night-beacon','art/night-beacon.webp','夜航信标','交互网站 · 可切换晨昏'],
+    ['poster-guangzhou',null,'广州吃货暴走地图','城市主题海报 · 查看原图'],
+    ['project-stock-demo',null,'股票工作台','真实项目 · 查看实机截图']
+  ];
+  document.querySelector('#feature-grid').innerHTML = featured.map(([id,cover,title,detail]) => {
+    const entry = index.get(id);
+    const inner = '<img src="'+(cover||entry.image)+'" alt="" loading="lazy" decoding="async"><span class="feature-caption"><strong>'+title+'</strong><small>'+detail+'</small></span>';
+    if (entry.type === 'web') {
+      return '<a class="feature-card" href="'+entry.url+'" target="_blank" rel="noopener">'+inner+'</a>';
+    }
+    return '<button type="button" class="feature-card" data-view="'+id+'">'+inner+'</button>';
+  }).join('');
+}
+
+const savedKey = 'yige-showroom-references-v1';
+const references = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(savedKey)||'[]');
+  if (Array.isArray(saved)) saved.filter(id=>index.has(id)).forEach(id=>references.add(id));
+} catch {
+  // The list still works for the current visit if storage is unavailable.
+}
+const referenceList = document.querySelector('#reference-list');
+const referenceEmpty = document.querySelector('#reference-empty');
+const navCount = document.querySelector('#nav-count');
+const selectionStatus = document.querySelector('#selection-status');
+
+function renderReferences() {
+  navCount.hidden = references.size === 0;
+  navCount.textContent = references.size;
+  referenceEmpty.hidden = references.size > 0;
+  referenceList.hidden = references.size === 0;
+  const rows = [...references].map(id => {
+    const item = document.createElement('li');
+    const title = document.createElement('span');
+    title.textContent = index.get(id).title;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.dataset.removeReference = id;
+    remove.textContent = '×';
+    remove.setAttribute('aria-label','移除'+title.textContent);
+    item.append(title,remove);
+    return item;
+  });
+  referenceList.replaceChildren(...rows);
+  document.querySelectorAll('[data-choose]').forEach(control => {
+    const active = references.has(control.dataset.choose);
+    control.setAttribute('aria-pressed',String(active));
+    control.textContent = active ? '已选参考' : '选参考';
+  });
+}
+
+function toggleReference(id) {
+  const alreadySelected = references.has(id);
+  if (alreadySelected) references.delete(id);
+  else references.add(id);
+  try {
+    localStorage.setItem(savedKey,JSON.stringify([...references]));
+  } catch {
+    // Keep the working selection in memory.
+  }
+  selectionStatus.textContent = (alreadySelected?'已移除':'已加入参考清单')+'：'+index.get(id).title;
+  renderReferences();
+}
+
+const query = document.querySelector('#work-search');
+const clearSearch = document.querySelector('#clear-search');
+const searchStatus = document.querySelector('#search-status');
+const groupTitles = new Map([...workGroups,...videoGroups].map(group=>[group.id,group.title]));
+
+function applySearch() {
+  const words = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  let matches = 0;
+  document.querySelectorAll('#work-sections .group,#video-sections .group').forEach(group => {
+    let groupMatches = 0;
+    group.querySelectorAll('.product[data-entry]').forEach(card => {
+      const entry = index.get(card.dataset.entry);
+      const searchable = [entry.title,entry.note,entry.cover,groupTitles.get(group.id)].filter(Boolean).join(' ').toLocaleLowerCase();
+      const found = words.every(word=>searchable.includes(word));
+      card.hidden = !found;
+      if (found) groupMatches++;
+    });
+    group.hidden = groupMatches === 0;
+    matches += groupMatches;
+    for (const link of document.querySelectorAll('.jumps a[href="#'+group.id+'"]')) link.hidden = group.hidden;
+  });
+  clearSearch.hidden = words.length === 0;
+  searchStatus.textContent = words.length ? (matches ? '找到 '+matches+' 件作品' : '没找到匹配作品，试试名称或类别。') : '';
+}
+query.addEventListener('input',applySearch);
+clearSearch.addEventListener('click',()=>{
+  query.value = '';
+  applySearch();
+  query.focus();
+});
+
 document.addEventListener('click',event=>{
-  const target=event.target.closest('[data-view],[data-choose]');
+  const remove = event.target.closest('[data-remove-reference]');
+  if (remove) {
+    toggleReference(remove.dataset.removeReference);
+    (referenceList.querySelector('button')||styleText).focus();
+    return;
+  }
+  const anchor = event.target.closest('a[href^="#"]');
+  if (anchor && query.value) {
+    const group = document.getElementById(anchor.hash.slice(1));
+    if (group?.hidden) {
+      query.value = '';
+      applySearch();
+    }
+  }
+  const target = event.target.closest('[data-view],[data-choose]');
   if (!target) return;
-  const entry=index.get(target.dataset.view||target.dataset.choose);
+  const entry = index.get(target.dataset.view||target.dataset.choose);
   if (!entry) return;
   if (target.dataset.view) openPreview(entry);
-  if (target.dataset.choose) {
-    styleText.value=entry.title;
-    location.hash='custom';
-    goalText.focus({preventScroll:true});
-  }
+  if (target.dataset.choose) toggleReference(entry.id);
 });
 
 document.querySelector('#close-preview').addEventListener('click',()=>preview.close());
 preview.addEventListener('close',()=>previewMedia.replaceChildren());
 document.querySelector('#copy-request').addEventListener('click',async()=>{
-  const choice=styleText.value.trim();
-  const goal=goalText.value.trim();
-  if (!choice&&!goal) {
-    copyStatus.textContent='加一个参考作品或填写你想做的内容。';
+  const titles = [...references].map(id=>index.get(id).title);
+  const choice = styleText.value.trim();
+  const goal = goalText.value.trim();
+  if (!titles.length&&!choice&&!goal) {
+    copyStatus.textContent='选一件参考作品，或填写你想做的内容。';
     return;
   }
-  const request=['一格造物所 定制需求',choice?'参考作品 '+choice:'',goal?'希望制作 '+goal:''].filter(Boolean).join('\n');
+  const request = [
+    '一格造物所 定制需求',
+    titles.length?'参考作品\n'+titles.map(title=>'· '+title).join('\n'):'',
+    choice?'补充参考 '+choice:'',
+    goal?'希望制作 '+goal:''
+  ].filter(Boolean).join('\n');
   try {
     await navigator.clipboard.writeText(request);
     copyText.hidden=true;
-    copyStatus.textContent='已复制，可以粘贴到与你沟通的平台。';
+    copyStatus.textContent='已复制定制需求。';
   } catch {
     copyText.value=request;
     copyText.hidden=false;
     copyText.select();
-    copyStatus.textContent='文字已选中，可以手动复制。';
+    copyStatus.textContent='需求已选中，可以手动复制。';
   }
 });
 
+renderFeatured();
 render(workGroups,'work-jumps','work-sections');
 render(videoGroups,'video-jumps','video-sections',videoCredit);
+renderReferences();
 const observer = new ResizeObserver(records=>{
   for(const record of records) {
     const frame=record.target.querySelector('iframe');
@@ -130,3 +247,65 @@ const observer = new ResizeObserver(records=>{
   }
 });
 document.querySelectorAll('.screen.iframe').forEach(card=>observer.observe(card));
+
+function startDive() {
+  const journey = document.querySelector('#dive');
+  const frame = document.querySelector('#dive-frame');
+  const image = document.querySelector('#ocean-image');
+  const label = document.querySelector('#depth-label');
+  const catalogue = document.querySelector('#works');
+  const masthead = document.querySelector('.masthead');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = value=>Math.min(1,Math.max(0,value));
+  let geometry;
+  let scheduled = false;
+  const waterline = .375;
+
+  function frameOcean() {
+    if (image.naturalWidth) {
+      const width = frame.clientWidth;
+      const height = frame.clientHeight;
+      const scale = Math.max(width/image.naturalWidth,height/(image.naturalHeight*.56));
+      const plateWidth = image.naturalWidth*scale;
+      const plateHeight = image.naturalHeight*scale;
+      const start = Math.max(0,waterline*plateHeight-height*.56);
+      geometry = {start,end:Math.max(start,plateHeight-height)};
+      image.style.setProperty('--ocean-width',plateWidth+'px');
+      image.style.setProperty('--ocean-height',plateHeight+'px');
+      image.style.setProperty('--ocean-x',(width-plateWidth)*.73+'px');
+      image.dataset.framed = 'true';
+    }
+    drawDive();
+  }
+
+  function drawDive() {
+    const range = Math.max(1,journey.offsetHeight-frame.offsetHeight);
+    const depth = reduced.matches ? 0 : clamp(-journey.getBoundingClientRect().top/range);
+    const ease = depth*depth*(3-2*depth);
+    if (geometry) {
+      image.style.setProperty('--ocean-y',-(geometry.start+(geometry.end-geometry.start)*ease)+'px');
+    }
+    journey.style.setProperty('--depth',depth.toFixed(3));
+    journey.dataset.ink = depth > .32 ? 'light' : 'dark';
+    label.textContent = depth < .21 ? '海面' : depth < .64 ? '下潜' : '水下';
+    const belowHero = journey.getBoundingClientRect().bottom < masthead.offsetHeight+10;
+    document.documentElement.dataset.showroomTone = catalogue.getBoundingClientRect().top < masthead.offsetHeight+25
+      ? 'paper' : (belowHero||depth>.28?'deep':'surface');
+  }
+
+  function requestDraw() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(()=>{
+      scheduled = false;
+      drawDive();
+    });
+  }
+
+  image.addEventListener('load',frameOcean);
+  addEventListener('scroll',requestDraw,{passive:true});
+  reduced.addEventListener('change',frameOcean);
+  new ResizeObserver(frameOcean).observe(frame);
+  frameOcean();
+}
+startDive();
