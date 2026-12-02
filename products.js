@@ -6,6 +6,15 @@ const workGroups = [
     "note": "可以试操作、看实机片段或试听的项目。",
     "items": [
       {
+        "id": "project-minimax-witness",
+        "title": "MiniMax H3 本地部署｜《见证人》",
+        "note": "Codex × 本地 MiniMax H3 的原创样片。个人独立打磨，从分镜、生成到配音和混音，本地生成与后期无按次费用。",
+        "type": "web",
+        "url": "demos/witness-workflow.html",
+        "image": "video/the-witness.png",
+        "action": "看成片与完整工作流"
+      },
+      {
         "id": "project-leads-demo",
         "title": "找客工作台",
         "note": "原工作台实机截图，使用演示线索，展示筛选、需求证据和跟进状态。",
@@ -762,6 +771,23 @@ const workGroups = [
 ];
 const videoGroups = [
   {
+    "id": "project-minimax-local",
+    "title": "MiniMax 本地部署",
+    "note": "使用 Codex 和本地 MiniMax H3 制作的原创样片。",
+    "items": [
+      {
+        "id": "video-the-witness",
+        "title": "见证人｜The Witness",
+        "note": "Codex × MiniMax H3 本地部署。个人独立打磨的 30 秒原创样片，本地生成与后期免费，无按次 API 费用。",
+        "type": "video",
+        "image": "video/the-witness.png",
+        "url": "video/the-witness.mp4?v=original-cut",
+        "extra": ["demos/witness-workflow.html", "看完整工作流"],
+        "credit": "从故事、人物与暗光关键帧，到本地生成、剪辑、配音和混音，完整走了一遍。"
+      }
+    ]
+  },
+  {
     "id": "project-claude",
     "title": "Claude 创作样片",
     "note": "纸偶短剧与角色动画",
@@ -991,16 +1017,6 @@ const videoGroups = [
     "note": "按不同的生成与剪辑流程制作的原创样片。",
     "credit": "各片的制作方式见作品说明。",
     "items": [
-      {
-        "id": "video-the-witness",
-        "title": "见证人｜The Witness",
-        "note": "Codex × MiniMax H3 本地部署。个人独立打磨的 30 秒原创样片，本地生成与后期免费，无按次 API 费用。",
-        "type": "video",
-        "image": "video/the-witness.png",
-        "url": "video/the-witness.mp4?v=original-cut",
-        "extra": ["demos/witness-workflow.html", "看完整工作流"],
-        "credit": "从故事、人物与暗光关键帧，到本地生成、剪辑、配音和混音，完整走了一遍。"
-      },
       {
         "id": "video-last-lighthouse",
         "title": "最后一座灯塔",
