@@ -625,151 +625,33 @@ const workGroups = [
 ];
 const videoGroups = [
   {
-    "id": "project-seedance",
-    "title": "Seedance 视频样片",
-    "note": "短视频效果与中英文提示词。",
+    "id": "project-claude",
+    "title": "Claude 创作样片",
+    "note": "纸偶短剧与角色动画",
     "items": [
       {
-        "id": "video-seedance-y2k",
-        "title": "Y2K 美妆随拍",
-        "note": "用户提供的参考样片。可看片，也可打开提示词。",
-        "type": "video",
-        "image": "video/seedance-y2k.jpg",
-        "url": "video/seedance-y2k.mp4",
-        "extra": [
-          "demos/seedance-y2k.html",
-          "看提示词"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "project-vibe",
-    "title": "Vibe 剪辑",
-    "note": "品牌短片与动态排版。",
-    "items": [
-      {
-        "id": "video-cape-vibe",
-        "title": "岬光 GT｜海岸概念片",
-        "note": "12 秒静音样片。从全景到灯带特写，用镜头推进和文字动效展示概念车。",
-        "type": "video",
-        "image": "video/cape-vibe.jpg",
-        "url": "video/cape-vibe.mp4"
-      }
-    ]
-  },
-  {
-    "id": "project-blender",
-    "title": "脑内小剧场｜人类使用说明书",
-    "note": "Blender 建模与动画",
-    "items": [
-      {
-        "id": "video-blender-people-pleasing",
-        "title": "讨好型人格",
-        "note": "《人类使用说明书》第一集审片样片。",
-        "image": "video/blender-people-pleasing.png",
-        "url": "video/blender-people-pleasing.mp4",
-        "type": "video"
-      }
-    ]
-  },
-  {
-    "id": "project-2d-story",
-    "title": "2D 叙事动画",
-    "note": "水浒故事与历史人物，采用二维动画组织叙事。",
-    "items": [
-      {
-        "id": "video-qin-ming",
-        "title": "上梁山档案｜秦明",
-        "note": "水浒 108 好汉系列 · 秦明样片。",
-        "type": "video",
-        "image": "video/qin-ming.jpg",
-        "url": "video/qin-ming.mp4"
-      },
-      {
-        "id": "video-xin-qiji",
-        "title": "辛弃疾｜金营缚安国",
-        "note": "历史人物叙事 · 叙事男声配音试片。",
-        "type": "video",
-        "image": "video/xin-qiji.jpg",
-        "url": "video/xin-qiji.mp4"
-      }
-    ]
-  },
-  {
-    "id": "project-workbuddy",
-    "title": "WorkBuddy 办公实战系列",
-    "note": "Claude 版 · 横版实机教学",
-    "items": [
-      {
-        "id": "video-workbuddy-01",
-        "title": "五天记录写成周报",
-        "note": "Claude 版第 1 集：整理五天记录并生成周报。",
-        "image": "video/workbuddy-01.png",
-        "url": "video/workbuddy-01.mp4",
+        "id": "video-claude-paper",
+        "title": "该通就通",
+        "note": "纸偶动作、节奏和旁白。",
+        "image": "video/claude-paper.png",
+        "url": "video/claude-paper.mp4",
         "type": "video"
       },
       {
-        "id": "video-workbuddy-claude-02",
-        "title": "会议随手记转待办表",
-        "note": "Claude 版第 2 集：把会议记录转换为待办表。",
-        "type": "video",
-        "image": "video/workbuddy-claude-02.jpg",
-        "url": "video/workbuddy-claude-02.mp4"
-      },
-      {
-        "id": "video-workbuddy-claude-04",
-        "title": "Excel 表格清洗",
-        "note": "Claude 版第 4 集：表格整理与清洗样片。",
-        "type": "video",
-        "image": "video/workbuddy-claude-04.jpg",
-        "url": "video/workbuddy-claude-04.mp4"
-      }
-    ]
-  },
-  {
-    "id": "project-xiaochen",
-    "title": "小陈老师系列",
-    "note": "Q 版角色与图解动画",
-    "items": [
-      {
-        "id": "video-xiaochen-02",
-        "title": "AI 幻觉五招",
-        "note": "将知识点拆成动效图解。",
-        "image": "video/xiaochen-02.png",
-        "url": "video/xiaochen-02.mp4",
+        "id": "video-claude-toilet",
+        "title": "马桶不会内耗",
+        "note": "抽象文案与日常场景。",
+        "image": "video/claude-toilet.png",
+        "url": "video/claude-toilet.mp4",
         "type": "video"
       },
       {
-        "id": "video-xiaochen-03",
-        "title": "AI 画画其实是在擦噪点",
-        "note": "用变化的画面解释扩散模型的去噪。",
-        "image": "video/xiaochen-03.png",
-        "url": "video/xiaochen-03.mp4",
+        "id": "video-claude-aunt",
+        "title": "慢慢姨｜你唔系缺爱",
+        "note": "角色动画与粤语对白。",
+        "image": "video/claude-aunt.png",
+        "url": "video/claude-aunt.mp4",
         "type": "video"
-      }
-    ]
-  },
-  {
-    "id": "project-axin",
-    "title": "阿信的 AI 世界",
-    "note": "真人出镜口播与主题实操。",
-    "items": [
-      {
-        "id": "video-axin-ask-ai",
-        "title": "别再这样问 AI 了",
-        "note": "第十六期。用真人口播解释怎样给 AI 一个可执行的问题。",
-        "type": "video",
-        "image": "video/axin-ask-ai.jpg",
-        "url": "video/axin-ask-ai.mp4"
-      },
-      {
-        "id": "video-axin-build-web",
-        "title": "一句话让 AI 做个网页",
-        "note": "第十七期。真人口播结合网页制作演示。",
-        "type": "video",
-        "image": "video/axin-build-web.jpg",
-        "url": "video/axin-build-web.mp4"
       }
     ]
   },
@@ -805,33 +687,151 @@ const videoGroups = [
     ]
   },
   {
-    "id": "project-claude",
-    "title": "Claude 创作样片",
-    "note": "纸偶短剧与角色动画",
+    "id": "project-axin",
+    "title": "阿信的 AI 世界",
+    "note": "真人出镜口播与主题实操。",
     "items": [
       {
-        "id": "video-claude-paper",
-        "title": "该通就通",
-        "note": "纸偶动作、节奏和旁白。",
-        "image": "video/claude-paper.png",
-        "url": "video/claude-paper.mp4",
+        "id": "video-axin-ask-ai",
+        "title": "别再这样问 AI 了",
+        "note": "第十六期。用真人口播解释怎样给 AI 一个可执行的问题。",
+        "type": "video",
+        "image": "video/axin-ask-ai.jpg",
+        "url": "video/axin-ask-ai.mp4"
+      },
+      {
+        "id": "video-axin-build-web",
+        "title": "一句话让 AI 做个网页",
+        "note": "第十七期。真人口播结合网页制作演示。",
+        "type": "video",
+        "image": "video/axin-build-web.jpg",
+        "url": "video/axin-build-web.mp4"
+      }
+    ]
+  },
+  {
+    "id": "project-xiaochen",
+    "title": "小陈老师系列",
+    "note": "Q 版角色与图解动画",
+    "items": [
+      {
+        "id": "video-xiaochen-02",
+        "title": "AI 幻觉五招",
+        "note": "将知识点拆成动效图解。",
+        "image": "video/xiaochen-02.png",
+        "url": "video/xiaochen-02.mp4",
         "type": "video"
       },
       {
-        "id": "video-claude-toilet",
-        "title": "马桶不会内耗",
-        "note": "抽象文案与日常场景。",
-        "image": "video/claude-toilet.png",
-        "url": "video/claude-toilet.mp4",
+        "id": "video-xiaochen-03",
+        "title": "AI 画画其实是在擦噪点",
+        "note": "用变化的画面解释扩散模型的去噪。",
+        "image": "video/xiaochen-03.png",
+        "url": "video/xiaochen-03.mp4",
+        "type": "video"
+      }
+    ]
+  },
+  {
+    "id": "project-workbuddy",
+    "title": "WorkBuddy 办公实战系列",
+    "note": "Claude 版 · 横版实机教学",
+    "items": [
+      {
+        "id": "video-workbuddy-01",
+        "title": "五天记录写成周报",
+        "note": "Claude 版第 1 集：整理五天记录并生成周报。",
+        "image": "video/workbuddy-01.png",
+        "url": "video/workbuddy-01.mp4",
         "type": "video"
       },
       {
-        "id": "video-claude-aunt",
-        "title": "慢慢姨｜你唔系缺爱",
-        "note": "角色动画与粤语对白。",
-        "image": "video/claude-aunt.png",
-        "url": "video/claude-aunt.mp4",
+        "id": "video-workbuddy-claude-02",
+        "title": "会议随手记转待办表",
+        "note": "Claude 版第 2 集：把会议记录转换为待办表。",
+        "type": "video",
+        "image": "video/workbuddy-claude-02.jpg",
+        "url": "video/workbuddy-claude-02.mp4"
+      },
+      {
+        "id": "video-workbuddy-claude-04",
+        "title": "Excel 表格清洗",
+        "note": "Claude 版第 4 集：表格整理与清洗样片。",
+        "type": "video",
+        "image": "video/workbuddy-claude-04.jpg",
+        "url": "video/workbuddy-claude-04.mp4"
+      }
+    ]
+  },
+  {
+    "id": "project-2d-story",
+    "title": "2D 叙事动画",
+    "note": "水浒故事与历史人物，采用二维动画组织叙事。",
+    "items": [
+      {
+        "id": "video-qin-ming",
+        "title": "上梁山档案｜秦明",
+        "note": "水浒 108 好汉系列 · 秦明样片。",
+        "type": "video",
+        "image": "video/qin-ming.jpg",
+        "url": "video/qin-ming.mp4"
+      },
+      {
+        "id": "video-xin-qiji",
+        "title": "辛弃疾｜金营缚安国",
+        "note": "历史人物叙事 · 叙事男声配音试片。",
+        "type": "video",
+        "image": "video/xin-qiji.jpg",
+        "url": "video/xin-qiji.mp4"
+      }
+    ]
+  },
+  {
+    "id": "project-blender",
+    "title": "脑内小剧场｜人类使用说明书",
+    "note": "Blender 建模与动画",
+    "items": [
+      {
+        "id": "video-blender-people-pleasing",
+        "title": "讨好型人格",
+        "note": "《人类使用说明书》第一集审片样片。",
+        "image": "video/blender-people-pleasing.png",
+        "url": "video/blender-people-pleasing.mp4",
         "type": "video"
+      }
+    ]
+  },
+  {
+    "id": "project-vibe",
+    "title": "Vibe 剪辑",
+    "note": "品牌短片与动态排版。",
+    "items": [
+      {
+        "id": "video-cape-vibe",
+        "title": "岬光 GT｜海岸概念片",
+        "note": "12 秒静音样片。从全景到灯带特写，用镜头推进和文字动效展示概念车。",
+        "type": "video",
+        "image": "video/cape-vibe.jpg",
+        "url": "video/cape-vibe.mp4"
+      }
+    ]
+  },
+  {
+    "id": "project-seedance",
+    "title": "Seedance 视频样片",
+    "note": "短视频效果与中英文提示词。",
+    "items": [
+      {
+        "id": "video-seedance-y2k",
+        "title": "Y2K 美妆随拍",
+        "note": "用户提供的参考样片。可看片，也可打开提示词。",
+        "type": "video",
+        "image": "video/seedance-y2k.jpg",
+        "url": "video/seedance-y2k.mp4",
+        "extra": [
+          "demos/seedance-y2k.html",
+          "看提示词"
+        ]
       }
     ]
   }
