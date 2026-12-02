@@ -993,6 +993,39 @@ const videoGroups = [
     ]
   },
   {
+    "id": "project-vibe-knowledge",
+    "title": "Vibe 知识大赏",
+    "note": "用动画和双语字幕讲心理学与亲密关系。",
+    "credit": "选题、剪辑、成片与发布均由本人完成。",
+    "items": [
+      {
+        "id": "video-vibe-knowledge-surplus",
+        "title": "余量｜人生不止一条路线",
+        "note": "一段轨道断了，小电车还有几条路？竖屏动画，72 秒。",
+        "type": "video",
+        "image": "video/vibe-knowledge-surplus.png",
+        "url": "video/vibe-knowledge-surplus.mp4"
+      },
+      {
+        "id": "video-vibe-knowledge-no-echo",
+        "title": "没有回音｜情感漠视",
+        "note": "两个人在一起，为什么还会觉得孤单？纪录片风，1 分 56 秒。",
+        "type": "video",
+        "image": "video/vibe-knowledge-no-echo.png",
+        "url": "video/vibe-knowledge-no-echo.mp4"
+      },
+      {
+        "id": "video-vibe-knowledge-bridge",
+        "title": "心跳｜吊桥效应",
+        "note": "一座晃动的吊桥，怎样改变了人对心动的判断？纪录片风，1 分 56 秒。",
+        "type": "video",
+        "image": "video/vibe-knowledge-bridge.png",
+        "url": "video/vibe-knowledge-bridge.mp4",
+        "credit": "选题、剪辑、成片与发布均由本人完成。配乐为 Scott Buckley 的 Signal to Noise（CC BY 4.0），本片做了节选、交叉淡化和混音。许可与原曲见页底。"
+      }
+    ]
+  },
+  {
     "id": "project-seedance",
     "title": "Seedance 视频样片",
     "note": "短视频效果与中英文提示词。",
