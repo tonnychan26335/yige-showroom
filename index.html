@@ -6,9 +6,9 @@
   <meta name="description" content="一格造物所作品展厅。试用网站、浏览真实项目、查看可编辑 PPT、设计与视频。">
   <meta name="theme-color" content="#092639">
   <title>一格造物所｜原创作品展厅</title>
-  <link rel="stylesheet" href="showroom.css?v=glass">
+  <link rel="stylesheet" href="showroom.css?v=still">
   <script src="products.js?v=glass" defer></script>
-  <script src="showroom.js?v=glass" defer></script>
+  <script src="showroom.js?v=still" defer></script>
 </head>
 <body>
   <a href="#works" class="skip">跳至作品目录</a>
@@ -22,28 +22,21 @@
     </div>
   </header>
   <main id="top">
-    <section class="dive" id="dive" aria-labelledby="hero-title">
-      <div class="dive-frame" id="dive-frame">
-        <div class="ocean" aria-hidden="true">
-          <img id="ocean-image" src="art/showroom-ocean.webp" alt="" fetchpriority="high" decoding="async">
-          <video id="ocean-video" data-src="art/showroom-glass-sea.mp4" muted playsinline loop preload="metadata" aria-hidden="true"></video>
-          <div class="surface-veil"></div><div class="depth-veil"></div>
-        </div>
-        <div class="shell hero-inner">
-          <div class="hero-copy">
-            <p class="hero-category">一格造物所作品展</p>
-            <h1 id="hero-title">先看成品，<br>再选款式。</h1>
-            <p class="hero-note">原创网站、落地项目、可编辑 PPT、海报与视频。</p>
-            <div class="hero-actions">
-              <a class="button hero-primary" href="#featured">看精选作品 <span aria-hidden="true">↘</span></a>
-              <a class="button hero-secondary" href="#works">浏览作品目录</a>
-            </div>
-          </div>
-          <div class="dive-bar">
-            <a href="#featured" class="dive-hint"><span class="dive-arrow" aria-hidden="true">↓</span>向下滚动，潜入海里</a>
-            <div class="dive-options"><button id="dive-toggle" type="button" hidden>暂停海面视频</button><div class="depth-marker" aria-hidden="true"><span id="depth-label">海面</span><span class="depth-track"><span></span></span></div></div>
+    <section class="ocean-hero" id="dive" aria-labelledby="hero-title">
+      <div class="ocean" aria-hidden="true">
+        <img src="art/showroom-ocean.webp" alt="" fetchpriority="high" decoding="async">
+      </div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="hero-category">一格造物所作品展</p>
+          <h1 id="hero-title">先看成品，<br>再选款式。</h1>
+          <p class="hero-note">原创网站、落地项目、可编辑 PPT、海报与视频。</p>
+          <div class="hero-actions">
+            <a class="button hero-primary" href="#featured">看精选作品 <span aria-hidden="true">↘</span></a>
+            <a class="button hero-secondary" href="#works">浏览作品目录</a>
           </div>
         </div>
+        <a href="#featured" class="hero-scroll"><span class="hero-scroll-arrow" aria-hidden="true">↓</span>向下浏览作品</a>
       </div>
     </section>
     <section class="featured" id="featured" aria-labelledby="featured-title">

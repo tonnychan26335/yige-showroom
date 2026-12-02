@@ -121,7 +121,7 @@ function renderFeatured() {
     const [id,,title,detail,action] = items[position];
     const entry = index.get(id);
     const cta = entry.type === 'web' ? link(action,entry.url) : button(action,'view',id);
-    stage.innerHTML = '<article class="feature-stage stage-in" data-example="'+id+'"><img src="'+covers[position]+'" alt="" loading="lazy"><div class="feature-stage-copy"><h3>'+title+'</h3><p>'+detail+'</p>'+cta+'</div></article>';
+    stage.innerHTML = '<article class="feature-stage" data-example="'+id+'"><img src="'+covers[position]+'" alt="" loading="lazy"><div class="feature-stage-copy"><h3>'+title+'</h3><p>'+detail+'</p>'+cta+'</div></article>';
     switcher.querySelectorAll('[data-stage]').forEach(control=>control.setAttribute('aria-pressed',String(Number(control.dataset.stage)===position)));
   }
   switcher.addEventListener('click',event=>{
@@ -317,106 +317,8 @@ const observer = new ResizeObserver(records=>{
 });
 document.querySelectorAll('.screen.iframe').forEach(card=>observer.observe(card));
 
-function startDive() {
-  const journey = document.querySelector('#dive');
-  const frame = document.querySelector('#dive-frame');
-  const image = document.querySelector('#ocean-image');
-  const video = document.querySelector('#ocean-video');
-  const ocean = video.parentElement;
-  const toggle = document.querySelector('#dive-toggle');
-  const label = document.querySelector('#depth-label');
-  const catalogue = document.querySelector('#works');
-  const film = document.querySelector('#video');
-  const masthead = document.querySelector('.masthead');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = value=>Math.min(1,Math.max(0,value));
-  let geometry;
-  let scheduled = false;
-  let inView = true;
-  let pausedByUser = false;
-
-  function syncMotion() {
-    toggle.hidden = reduced.matches;
-    if (reduced.matches) {
-      video.pause();
-      ocean.dataset.motion = 'still';
-      return;
-    }
-    if (!video.getAttribute('src')) video.src = video.dataset.src;
-    if (!inView || pausedByUser) {
-      video.pause();
-      return;
-    }
-    video.play().catch(()=>{toggle.textContent='播放海面视频';});
-  }
-
-  video.addEventListener('playing',()=>{
-    ocean.dataset.motion = 'playing';
-    toggle.textContent = '暂停海面视频';
-  });
-  video.addEventListener('pause',()=>{
-    ocean.dataset.motion = reduced.matches || video.readyState<2 ? 'still' : 'paused';
-    toggle.textContent = '播放海面视频';
-  });
-  toggle.addEventListener('click',()=>{
-    pausedByUser = !video.paused;
-    syncMotion();
-  });
-  new IntersectionObserver(([entry])=>{
-    inView = entry.intersectionRatio >= .16;
-    syncMotion();
-  },{threshold:.16}).observe(frame);
-
-  function frameOcean() {
-    if (image.naturalWidth) {
-      const width = frame.clientWidth;
-      const height = frame.clientHeight;
-      const scale = Math.max(width/image.naturalWidth,height/(image.naturalHeight*.56));
-      const plateWidth = image.naturalWidth*scale;
-      const plateHeight = image.naturalHeight*scale;
-      const start = Math.max(0,.375*plateHeight-height*.56);
-      geometry = {start,end:Math.max(start,plateHeight-height)};
-      ocean.style.setProperty('--ocean-width',plateWidth+'px');
-      ocean.style.setProperty('--ocean-height',plateHeight+'px');
-      ocean.style.setProperty('--ocean-x',(width-plateWidth)*.73+'px');
-      image.dataset.framed = 'true';
-      video.dataset.framed = 'true';
-    }
-    drawDive();
-  }
-
-  function drawDive() {
-    const range = Math.max(1,journey.offsetHeight-frame.offsetHeight);
-    const rect = journey.getBoundingClientRect();
-    const depth = reduced.matches ? 0 : clamp(-rect.top/range);
-    const ease = depth*depth*(3-2*depth);
-    if (geometry) {
-      ocean.style.setProperty('--ocean-y',-(geometry.start+(geometry.end-geometry.start)*ease)+'px');
-    }
-    journey.style.setProperty('--depth',depth.toFixed(3));
-    journey.dataset.ink = depth > .32 ? 'light' : 'dark';
-    label.textContent = depth < .21 ? '海面' : depth < .64 ? '下潜' : '水下';
-    const cutoff = masthead.offsetHeight+22;
-    const filmRect = film.getBoundingClientRect();
-    const overFilm = filmRect.top < cutoff && filmRect.bottom > cutoff;
-    document.documentElement.dataset.showroomTone = overFilm ? 'deep' : catalogue.getBoundingClientRect().top < cutoff
-      ? 'paper' : (rect.bottom<cutoff||depth>.28?'deep':'surface');
-  }
-
-  function requestDraw() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(()=>{
-      scheduled = false;
-      drawDive();
-    });
-  }
-
-  image.addEventListener('load',frameOcean);
-  addEventListener('scroll',requestDraw,{passive:true});
-  reduced.addEventListener('change',()=>{frameOcean();syncMotion();});
-  new ResizeObserver(frameOcean).observe(frame);
-  frameOcean();
-  syncMotion();
-}
-startDive();
+const oceanHero = document.querySelector('.ocean-hero');
+const masthead = document.querySelector('.masthead');
+new IntersectionObserver(([entry]) => {
+  document.documentElement.toggleAttribute('data-past-hero', !entry.isIntersecting);
+}, {rootMargin: '-' + (masthead.offsetHeight + 22) + 'px 0px 0px'}).observe(oceanHero);
