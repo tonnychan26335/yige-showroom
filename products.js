@@ -994,10 +994,12 @@ const videoGroups = [
       {
         "id": "video-the-witness",
         "title": "见证人｜The Witness",
-        "note": "30 秒原创哥特悬疑短片。双角色造型、暗光教堂、越肩对手戏和递信转场，声画由本地 MiniMax H3 生成后剪辑。",
+        "note": "Codex × MiniMax H3 本地部署。个人独立打磨的 30 秒原创样片，本地生成与后期免费，无按次 API 费用。",
         "type": "video",
         "image": "video/the-witness.png",
-        "url": "video/the-witness.mp4"
+        "url": "video/the-witness.mp4?v=original-cut",
+        "extra": ["demos/witness-workflow.html", "看完整工作流"],
+        "credit": "从故事、人物与暗光关键帧，到本地生成、剪辑、配音和混音，完整走了一遍。"
       },
       {
         "id": "video-last-lighthouse",
