@@ -21,25 +21,69 @@ function renderVideo(entry) {
   const compact = compactVideoPath(entry);
   const mobile = matchMedia('(max-width: 750px)').matches || /MicroMessenger/i.test(navigator.userAgent);
   const video = document.createElement('video');
+  const status = document.querySelector('#preview-video-status');
+  let usingCompact = Boolean(mobile && compact);
+  let waitTimer;
+
   video.controls = true;
   video.playsInline = true;
   video.preload = 'metadata';
   video.poster = compact ? compact+'.jpg' : entry.image;
-  video.src = mobile && compact ? compact+'.mp4' : entry.url;
+  video.src = usingCompact ? compact+'.mp4' : entry.url;
   video.setAttribute('aria-label',entry.title);
   previewMedia.replaceChildren(video);
 
-  const status = document.querySelector('#preview-video-status');
-  const showStatus = () => {
+  function showStatus(message) {
     if (!video.isConnected) return;
-    status.textContent = '视频加载较慢。可直接打开视频，微信里也可以用右上角菜单切换到浏览器播放。';
+    status.textContent = message;
     status.hidden = false;
-  };
-  const clearStatus = () => { if (video.isConnected) status.hidden = true; };
-  video.addEventListener('stalled',showStatus);
-  video.addEventListener('error',showStatus);
-  video.addEventListener('loadeddata',clearStatus);
-  video.addEventListener('playing',clearStatus);
+  }
+  function clearWait() {
+    clearTimeout(waitTimer);
+    waitTimer = undefined;
+  }
+  function recoverPlayback() {
+    if (!video.isConnected) return;
+    clearWait();
+    if (!compact || usingCompact) {
+      showStatus('视频加载较慢。可直接打开视频，微信里也可以用右上角菜单切换到浏览器播放。');
+      return;
+    }
+    usingCompact = true;
+    const resume = !video.paused;
+    const position = video.currentTime;
+    if (position > 0) {
+      video.addEventListener('loadedmetadata',() => {
+        if (Number.isFinite(video.duration)) video.currentTime = Math.min(position,video.duration);
+      },{once:true});
+    }
+    video.src = compact+'.mp4';
+    showStatus('原画质加载较慢，正在切换到轻量版。');
+    if (resume) video.play().catch(() => {});
+    waitForPlayback();
+  }
+  function waitForPlayback() {
+    if (waitTimer || !video.isConnected) return;
+    waitTimer = setTimeout(() => {
+      waitTimer = undefined;
+      const minimumReady = video.paused ? 1 : 3;
+      if (video.readyState < minimumReady) recoverPlayback();
+    },6500);
+  }
+  function playbackReady() {
+    clearWait();
+    if (video.isConnected) status.hidden = true;
+  }
+
+  video.addEventListener('play',waitForPlayback);
+  video.addEventListener('waiting',waitForPlayback);
+  video.addEventListener('stalled',waitForPlayback);
+  video.addEventListener('error',recoverPlayback);
+  video.addEventListener('loadedmetadata',() => {
+    if (video.paused) playbackReady();
+  });
+  video.addEventListener('playing',playbackReady);
+  waitForPlayback();
 }
 
 function card(entry,groupId) {
