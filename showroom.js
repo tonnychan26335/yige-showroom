@@ -195,7 +195,7 @@ const collections = [
   {type:'work',groups:workGroups,stage:'#work-sections',nav:'#work-jumps',root:'works'},
   {type:'video',groups:videoGroups,stage:'#video-sections',nav:'#video-jumps',root:'video'}
 ];
-const active = {work:'applied',video:videoGroups[0].id};
+const active = {work:'applied',video:'all'};
 
 function applySearch() {
   const words = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
@@ -232,15 +232,18 @@ function applySearch() {
 
 function selectLocation(hash,resetSearch=false) {
   const group = hash.slice(1);
-  const collection = collections.find(item=>item.groups.some(entry=>entry.id===group));
+  const showAllVideos = group === "video";
+  const collection = collections.find(item =>
+    (showAllVideos && item.type === "video") || item.groups.some(entry => entry.id === group)
+  );
   if (!collection) return false;
-  active[collection.type] = group;
+  active[collection.type] = showAllVideos ? "all" : group;
   if (resetSearch) query.value = '';
   applySearch();
   return true;
 }
 
-window.addEventListener('hashchange',()=>selectLocation(location.hash,true));
+window.addEventListener('hashchange',()=>selectLocation(location.hash || '#video',true));
 
 query.addEventListener('input',applySearch);
 clearSearch.addEventListener('click',()=>{
@@ -263,7 +266,7 @@ document.addEventListener('click',event=>{
     applySearch();
   } else if (anchor) {
     selectLocation(anchor.hash,true);
-    if (query.value && (anchor.hash === '#works' || anchor.hash === '#video')) {
+    if (query.value && anchor.hash === '#works') {
       query.value = '';
       applySearch();
     }
