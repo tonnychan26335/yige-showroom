@@ -29,6 +29,7 @@ const workGroups = [
       },
       {
         "id": "project-tree-demo",
+        "mobile": true,
         "title": "电子圣诞树｜照片星海",
         "note": "最新版完整演示，包含粒子树、礼盒、星光信封与照片展开。",
         "type": "video",
@@ -777,6 +778,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-the-witness",
+        "mobile": true,
         "title": "见证人｜The Witness",
         "note": "Codex × MiniMax H3 本地部署。个人独立打磨的 30 秒原创样片，本地生成与后期免费，无按次 API 费用。",
         "type": "video",
@@ -794,6 +796,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-claude-paper",
+        "mobile": true,
         "title": "该通就通",
         "note": "纸偶动作、节奏和旁白。",
         "image": "video/claude-paper.png",
@@ -802,6 +805,7 @@ const videoGroups = [
       },
       {
         "id": "video-claude-toilet",
+        "mobile": true,
         "title": "马桶不会内耗",
         "note": "抽象文案与日常场景。",
         "image": "video/claude-toilet.png",
@@ -810,6 +814,7 @@ const videoGroups = [
       },
       {
         "id": "video-claude-aunt",
+        "mobile": true,
         "title": "慢慢姨｜你唔系缺爱",
         "note": "角色动画与粤语对白。",
         "image": "video/claude-aunt.png",
@@ -825,6 +830,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-dark-anxiety",
+        "mobile": true,
         "title": "焦虑",
         "note": "从心理主题进入暗色剧场。",
         "image": "video/dark-anxiety.png",
@@ -833,6 +839,7 @@ const videoGroups = [
       },
       {
         "id": "video-dark-delay",
+        "mobile": true,
         "title": "拖延",
         "note": "用画面和字幕推动短篇节奏。",
         "image": "video/dark-delay.png",
@@ -841,6 +848,7 @@ const videoGroups = [
       },
       {
         "id": "video-dark-obsession",
+        "mobile": true,
         "title": "执念",
         "note": "暗金色画面的连续动效。",
         "image": "video/dark-obsession.png",
@@ -856,6 +864,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-axin-ask-ai",
+        "mobile": true,
         "title": "别再这样问 AI 了",
         "note": "第十六期。用真人口播解释怎样给 AI 一个可执行的问题。",
         "type": "video",
@@ -864,6 +873,7 @@ const videoGroups = [
       },
       {
         "id": "video-axin-build-web",
+        "mobile": true,
         "title": "一句话让 AI 做个网页",
         "note": "第十七期。真人口播结合网页制作演示。",
         "type": "video",
@@ -879,6 +889,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-xiaochen-claude-song",
+        "mobile": true,
         "title": "Claude 账号被封的第一天，我写了首歌",
         "note": "2 分 20 秒横版歌词 MV。账号申诉写成轻快的歌，歌词用代码动画逐词卡点。",
         "type": "video",
@@ -892,6 +903,7 @@ const videoGroups = [
       },
       {
         "id": "video-xiaochen-02",
+        "mobile": true,
         "title": "AI 幻觉五招",
         "note": "将知识点拆成动效图解。",
         "image": "video/xiaochen-02.png",
@@ -900,6 +912,7 @@ const videoGroups = [
       },
       {
         "id": "video-xiaochen-03",
+        "mobile": true,
         "title": "AI 画画其实是在擦噪点",
         "note": "用变化的画面解释扩散模型的去噪。",
         "image": "video/xiaochen-03.png",
@@ -915,6 +928,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-workbuddy-01",
+        "mobile": true,
         "title": "五天记录写成周报",
         "note": "Claude 版第 1 集：整理五天记录并生成周报。",
         "image": "video/workbuddy-01.png",
@@ -923,6 +937,7 @@ const videoGroups = [
       },
       {
         "id": "video-workbuddy-claude-02",
+        "mobile": true,
         "title": "会议随手记转待办表",
         "note": "Claude 版第 2 集：把会议记录转换为待办表。",
         "type": "video",
@@ -931,6 +946,7 @@ const videoGroups = [
       },
       {
         "id": "video-workbuddy-claude-04",
+        "mobile": true,
         "title": "Excel 表格清洗",
         "note": "Claude 版第 4 集：表格整理与清洗样片。",
         "type": "video",
@@ -946,6 +962,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-qin-ming",
+        "mobile": true,
         "title": "上梁山档案｜秦明",
         "note": "水浒 108 好汉系列 · 秦明样片。",
         "type": "video",
@@ -954,6 +971,7 @@ const videoGroups = [
       },
       {
         "id": "video-xin-qiji",
+        "mobile": true,
         "title": "辛弃疾｜金营缚安国",
         "note": "历史人物叙事 · 叙事男声配音试片。",
         "type": "video",
@@ -969,6 +987,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-blender-people-pleasing",
+        "mobile": true,
         "title": "讨好型人格",
         "note": "《人类使用说明书》第一集审片样片。",
         "image": "video/blender-people-pleasing.png",
@@ -984,6 +1003,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-cape-vibe",
+        "mobile": true,
         "title": "岬光 GT｜海岸概念片",
         "note": "12 秒静音样片。从全景到灯带特写，用镜头推进和文字动效展示概念车。",
         "type": "video",
@@ -1000,6 +1020,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-vibe-knowledge-surplus",
+        "mobile": true,
         "title": "余量｜人生不止一条路线",
         "note": "一段轨道断了，小电车还有几条路？竖屏动画，72 秒。",
         "type": "video",
@@ -1008,6 +1029,7 @@ const videoGroups = [
       },
       {
         "id": "video-vibe-knowledge-no-echo",
+        "mobile": true,
         "title": "没有回音｜情感漠视",
         "note": "两个人在一起，为什么还会觉得孤单？纪录片风，1 分 56 秒。",
         "type": "video",
@@ -1016,6 +1038,7 @@ const videoGroups = [
       },
       {
         "id": "video-vibe-knowledge-bridge",
+        "mobile": true,
         "title": "心跳｜吊桥效应",
         "note": "一座晃动的吊桥，怎样改变了人对心动的判断？纪录片风，1 分 56 秒。",
         "type": "video",
@@ -1032,6 +1055,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-seedance-y2k",
+        "mobile": true,
         "title": "Y2K 美妆随拍",
         "note": "用户提供的参考样片。可看片，也可打开提示词。",
         "type": "video",
@@ -1052,6 +1076,7 @@ const videoGroups = [
     "items": [
       {
         "id": "video-last-lighthouse",
+        "mobile": true,
         "title": "最后一座灯塔",
         "note": "21 秒四镜短片。原创场景、合成旁白与风浪声，由 OpenMontage 完成合成。",
         "type": "video",
@@ -1060,6 +1085,7 @@ const videoGroups = [
       },
       {
         "id": "video-pink-radio",
+        "mobile": true,
         "title": "粉色电台｜时装短片",
         "note": "15 秒 MiniMax H3 时装短片，包含换装、平面排版与独立配乐。",
         "type": "video",
@@ -1068,6 +1094,7 @@ const videoGroups = [
       },
       {
         "id": "video-same-rain-auto-edit",
+        "mobile": true,
         "title": "同一场雨｜自动粗剪与字幕",
         "note": "三段合成口播经自动去静音、时间轴重排和字幕生成，剪成 12.6 秒片段。",
         "type": "video",
@@ -1076,6 +1103,7 @@ const videoGroups = [
       },
       {
         "id": "video-rain-arrival",
+        "mobile": true,
         "title": "雨到站｜调色与换装转场",
         "note": "同一机位切换冷暖调色与外套，展示场景连续性。",
         "type": "video",
@@ -1084,6 +1112,7 @@ const videoGroups = [
       },
       {
         "id": "video-tideline-code-motion",
+        "mobile": true,
         "title": "潮线｜纯代码卡点",
         "note": "6 秒横版动效，用代码逐帧绘制海潮、排版与节拍变化。",
         "type": "video",

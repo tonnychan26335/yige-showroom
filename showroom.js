@@ -13,12 +13,42 @@ function button(label,field,id,css='') {
 function link(label,url,opts='') {
   return '<a href="'+url+'" class="button" target="_blank" rel="noopener" '+opts+'>'+label+'</a>';
 }
+function compactVideoPath(entry) {
+  return entry.mobile ? 'video/mobile/'+entry.id : '';
+}
+
+function renderVideo(entry) {
+  const compact = compactVideoPath(entry);
+  const mobile = matchMedia('(max-width: 750px)').matches || /MicroMessenger/i.test(navigator.userAgent);
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.poster = compact ? compact+'.jpg' : entry.image;
+  video.src = mobile && compact ? compact+'.mp4' : entry.url;
+  video.setAttribute('aria-label',entry.title);
+  previewMedia.replaceChildren(video);
+
+  const status = document.querySelector('#preview-video-status');
+  const showStatus = () => {
+    if (!video.isConnected) return;
+    status.textContent = '视频加载较慢。可直接打开视频，微信里也可以用右上角菜单切换到浏览器播放。';
+    status.hidden = false;
+  };
+  const clearStatus = () => { if (video.isConnected) status.hidden = true; };
+  video.addEventListener('stalled',showStatus);
+  video.addEventListener('error',showStatus);
+  video.addEventListener('loadeddata',clearStatus);
+  video.addEventListener('playing',clearStatus);
+}
+
 function card(entry,groupId) {
   let visual;
   if (entry.type === 'web' && !entry.image) {
     visual = '<div class="screen iframe"><iframe loading="lazy" src="'+entry.url+'" title="'+entry.title+'页面缩图" tabindex="-1" inert></iframe></div>';
   } else {
-    const cover = '<img src="'+entry.image+'" alt="" loading="lazy" decoding="async">'+(entry.cover?'<span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span>':'')+(entry.type==='video'?'<span class="play-hint" aria-hidden="true"></span>':'');
+    const compact = compactVideoPath(entry);
+    const cover = '<img src="'+(compact ? compact+'.jpg' : entry.image)+'" alt="" loading="lazy" decoding="async">'+(entry.cover?'<span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span>':'')+(entry.type==='video'?'<span class="play-hint" aria-hidden="true"></span>':'');
     if (entry.type === 'web' || entry.type === 'ppt') {
       visual = '<a class="screen '+(entry.type==='web'?'photo':'')+'" href="'+(entry.preview||entry.url)+'" target="_blank" rel="noopener" aria-label="打开'+entry.title+'">'+cover+'</a>';
     } else {
@@ -93,18 +123,26 @@ function renderScreenshotGallery(entry) {
 }
 
 function openPreview(entry) {
+  document.querySelector('#preview-video-status').hidden = true;
   document.querySelector('#preview-title').textContent=entry.title;
   const credit = entry.type === 'video' ? (videoCredits.get(entry.id) ?? videoCredit) : '';
   document.querySelector('#preview-note').textContent = credit ? entry.note+' '+credit : entry.note;
   if (entry.gallery) {
     renderScreenshotGallery(entry);
   } else if (entry.type === 'video') {
-    previewMedia.innerHTML='<video controls playsinline preload="metadata" poster="'+entry.image+'" src="'+entry.url+'"></video>';
+    renderVideo(entry);
   } else {
     previewMedia.innerHTML=entry.cover?'<div class="expanded-course"><img src="'+entry.image+'" alt=""><span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span></div>':'<a href="'+entry.image+'" target="_blank" rel="noopener" aria-label="新窗口打开高清图"><img src="'+entry.image+'" alt="'+entry.title+'"></a>';
   }
   const actions = document.querySelector('#preview-actions');
-  actions.innerHTML = button('选参考','choose',entry.id) + (entry.type === 'art' && !entry.gallery && !entry.cover ? link('打开原图',entry.image) : '');
+  const compact = compactVideoPath(entry);
+  actions.innerHTML = button('选参考','choose',entry.id);
+  if (entry.type === 'video') {
+    actions.innerHTML += link('直接打开视频',compact ? compact+'.mp4' : entry.url);
+    if (compact) actions.innerHTML += link('打开原画质',entry.url);
+  } else if (entry.type === 'art' && !entry.gallery && !entry.cover) {
+    actions.innerHTML += link('打开原图',entry.image);
+  }
   renderReferences();
   preview.showModal();
 }
