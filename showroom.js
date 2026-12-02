@@ -18,7 +18,7 @@ function card(entry) {
   if (entry.type === 'web' && !entry.image) {
     visual = '<div class="screen iframe"><iframe loading="lazy" src="'+entry.url+'" title="'+entry.title+'页面缩图" tabindex="-1" inert></iframe></div>';
   } else {
-    const cover = '<img src="'+entry.image+'" alt="" loading="lazy" decoding="async">';
+    const cover = '<img src="'+entry.image+'" alt="" loading="lazy" decoding="async">'+(entry.cover?'<span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span>':'');
     if (entry.type === 'web' || entry.type === 'ppt') {
       visual = '<a class="screen '+(entry.type==='web'?'photo':'')+'" href="'+(entry.preview||entry.url)+'" target="_blank" rel="noopener" aria-label="打开'+entry.title+'">'+cover+'</a>';
     } else {
@@ -26,9 +26,9 @@ function card(entry) {
     }
   }
   let primary;
-  if (entry.type === 'web') primary=link('打开演示',entry.url);
+  if (entry.type === 'web') primary=link(entry.action||'打开演示',entry.url);
   if (entry.type === 'ppt') primary=link('查看 PDF',entry.preview)+link('下载 PPTX',entry.url,'download');
-  if (entry.type === 'art') primary=button('查看原图','view',entry.id);
+  if (entry.type === 'art') primary=button(entry.cover?'查看封面':'查看原图','view',entry.id);
   if (entry.type === 'video') primary=button('播放片段','view',entry.id);
   return '<article class="product">'+visual+'<div class="product-text"><h4>'+entry.title+'</h4><p>'+entry.note+'</p><div class="actions">'+primary+
     (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选此样式','choose',entry.id,'choose')+'</div></div></article>';
@@ -44,7 +44,7 @@ function openPreview(entry) {
   if (entry.type === 'video') {
     previewMedia.innerHTML='<video controls playsinline preload="metadata" poster="'+entry.image+'" src="'+entry.url+'"></video>';
   } else {
-    previewMedia.innerHTML='<a href="'+entry.image+'" target="_blank" rel="noopener" aria-label="新窗口打开高清图"><img src="'+entry.image+'" alt="'+entry.title+'"></a>';
+    previewMedia.innerHTML=entry.cover?'<div class="expanded-course"><img src="'+entry.image+'" alt=""><span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span></div>':'<a href="'+entry.image+'" target="_blank" rel="noopener" aria-label="新窗口打开高清图"><img src="'+entry.image+'" alt="'+entry.title+'"></a>';
   }
   preview.showModal();
 }

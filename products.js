@@ -1,15 +1,66 @@
 'use strict';
 const workGroups = [
   {
+    "id": "applied",
+    "title": "落地项目",
+    "note": "可以试操作、看实机片段或试听的项目。",
+    "items": [
+      {
+        "id": "project-leads-demo",
+        "title": "找客工作台",
+        "note": "试用线索搜索、复核与 CSV 导出。线索为虚构演示数据。",
+        "type": "web",
+        "url": "demos/lead-workbench.html",
+        "image": "art/preview-leads.jpg",
+        "action": "试用工作台"
+      },
+      {
+        "id": "project-tree-demo",
+        "title": "电子圣诞树",
+        "note": "看原项目的粒子圣诞树与光影动画。",
+        "type": "video",
+        "url": "video/christmas-tree.mp4",
+        "image": "video/christmas-tree.jpg"
+      },
+      {
+        "id": "project-stock-demo",
+        "title": "股票工作台",
+        "note": "试切换虚构标的，查看模拟分时图和观察条件。",
+        "type": "web",
+        "url": "demos/stock-workbench.html",
+        "image": "art/preview-market.jpg",
+        "action": "试用研究台"
+      },
+      {
+        "id": "project-voice-demo",
+        "title": "克隆配音技术",
+        "note": "对比本人原声和同一音色的 AI 配音样片。",
+        "type": "web",
+        "url": "demos/voice-studio.html",
+        "image": "art/preview-voice.jpg",
+        "action": "试听两段"
+      }
+    ]
+  },
+  {
     "id": "web",
     "title": "网站",
     "note": "每个都可以直接试用。",
     "items": [
       {
+        "id": "web-motion-exhibit",
+        "title": "材质之间｜网页动效展览",
+        "note": "滚动联动首屏。用按钮、方向键或拖动切换海报材质。",
+        "image": "art/preview-motion.jpg",
+        "url": "demos/motion-exhibit.html",
+        "type": "web",
+        "action": "体验动效"
+      },
+      {
         "id": "web-tide-coffee",
         "title": "栖潮咖啡",
-        "note": "品牌落地页，打开后可浏览豆单、跳转到冲煮说明。",
-        "image": "art/coffee-system.png",
+        "note": "品牌落地页，从豆单到冲煮说明。",
+        "image": "art/preview-coffee.jpg",
         "url": "demos/tide-coffee.html",
         "type": "web",
         "ref": "ref-astro"
@@ -17,8 +68,8 @@ const workGroups = [
       {
         "id": "web-tidal-notes",
         "title": "潮汐笔记",
-        "note": "编辑式博客，支持按摄影和散步筛文章，点开可读正文。",
-        "image": "art/orchard.png",
+        "note": "编辑式博客，可按主题筛选并阅读正文。",
+        "image": "art/preview-notes.jpg",
         "url": "demos/tidal-notes.html",
         "type": "web",
         "ref": "ref-blog"
@@ -26,8 +77,8 @@ const workGroups = [
       {
         "id": "web-small-store",
         "title": "一格小卖部",
-        "note": "商城前台演示，可筛商品、加入本地体验清单。",
-        "image": null,
+        "note": "原创商品目录，支持分类、体验清单和数量调整。",
+        "image": "art/preview-shop.jpg",
         "url": "demos/small-store.html",
         "type": "web",
         "ref": "ref-store"
@@ -35,8 +86,8 @@ const workGroups = [
       {
         "id": "web-lighthouse-stock",
         "title": "灯塔库存",
-        "note": "管理后台演示，支持按库存状态筛选。",
-        "image": null,
+        "note": "深色库存控制台，可搜索、筛选、排序和模拟补货。",
+        "image": "art/preview-warehouse.jpg",
         "url": "demos/lighthouse-stock.html",
         "type": "web",
         "ref": "ref-admin"
@@ -44,8 +95,8 @@ const workGroups = [
       {
         "id": "web-coast-photo",
         "title": "沿岸影像社",
-        "note": "活动页，可切换三套视觉、展开日程并体验报名流程。",
-        "image": "art/field.png",
+        "note": "切换活动风格、展开日程并体验报名。",
+        "image": "art/preview-coast.jpg",
         "url": "demos/coast-photo.html",
         "type": "web",
         "ref": "ref-web-presets"
@@ -53,8 +104,8 @@ const workGroups = [
       {
         "id": "web-cape-gt",
         "title": "岬光 GT 官网",
-        "note": "原创概念车型发布页，可预览两套外观色调。",
-        "image": "art/car.png",
+        "note": "原创概念车型发布页，可切换外观色调。",
+        "image": "art/preview-cape.jpg",
         "url": "demos/cape-gt.html",
         "type": "web",
         "ref": "ref-car"
@@ -135,6 +186,85 @@ const workGroups = [
         "preview": "decks/offline-notes.pdf",
         "type": "ppt",
         "ref": "ref-ppt-sqlite"
+      }
+    ]
+  },
+  {
+    "id": "art-trends",
+    "title": "海报与插画新作",
+    "note": "浏览原图，查看字体、材质和画面细节。",
+    "items": [
+      {
+        "id": "badminton-campaign",
+        "title": "BADMINTON · 羽毛球广告",
+        "note": "墨绿影棚、巨型羽毛球装置与运动时装。",
+        "image": "art/badminton-campaign.jpg",
+        "type": "art",
+        "cls": "feature-art"
+      },
+      {
+        "id": "dunhuang-in-motion",
+        "title": "敦煌乐舞",
+        "note": "矿物色工笔插画与嵌进画面的金色大字。",
+        "image": "art/dunhuang-in-motion.jpg",
+        "type": "art",
+        "cls": "feature-art"
+      },
+      {
+        "id": "sound-of-celadon",
+        "title": "青釉有声",
+        "note": "青釉陶瓷与实验汉字交织的虚构展览海报。",
+        "image": "art/sound-of-celadon.jpg",
+        "type": "art",
+        "cls": "feature-art"
+      },
+      {
+        "id": "cape-in-bricks",
+        "title": "海岬公路 · 积木微缩",
+        "note": "上图用岬光 GT 原画面，下图将车辆、海岸与公路重建为微型积木。",
+        "image": "art/cape-in-bricks.jpg",
+        "type": "art",
+        "cls": "feature-art"
+      },
+      {
+        "id": "cape-in-paper",
+        "title": "海岬公路 · 分层纸雕",
+        "note": "同一场景的云形开窗与分层纸景。",
+        "image": "art/cape-in-paper.jpg",
+        "type": "art",
+        "cls": "feature-art"
+      },
+      {
+        "id": "ice-and-pencil",
+        "title": "冰里有光",
+        "note": "真实冰廊的折射与彩铅人物、猫咪叠合。",
+        "image": "art/ice-and-pencil.jpg",
+        "type": "art",
+        "cls": "feature-art"
+      },
+      {
+        "id": "coastline-afterglow",
+        "title": "COASTLINE AFTERGLOW · 游戏风角色海报",
+        "note": "原创角色加载画面，右下角保留原图对比。",
+        "image": "art/coastline-afterglow.jpg",
+        "type": "art",
+        "cls": "feature-art"
+      },
+      {
+        "id": "four-book-worlds",
+        "title": "四本名著 · 编辑插画",
+        "note": "《爱丽丝梦游仙境》《白鲸》《傲慢与偏见》《西游记》的四格微缩插画。",
+        "image": "art/four-book-worlds.jpg",
+        "type": "art",
+        "cls": "feature-art"
+      },
+      {
+        "id": "wind-passes",
+        "title": "Wind Passes Silently · 新中式封面",
+        "note": "晨光、竹影和珍珠白丝衣的时装封面。",
+        "image": "art/wind-passes.jpg",
+        "type": "art",
+        "cls": "feature-art"
       }
     ]
   },
@@ -263,21 +393,16 @@ const workGroups = [
         ]
       },
       {
-        "id": "design-social",
-        "title": "同一只杯子换盏灯",
-        "note": "小红书封面设计，利用画面对照解释不同布光。",
-        "image": "art/rednote-light.png",
-        "type": "art",
-        "cls": "poster"
-      },
-      {
         "id": "design-model",
         "title": "单图转简易 3D",
         "note": "小物轮廓转成立体模型的展示样例。",
         "image": "art/model.png",
         "type": "art",
         "cls": "poster",
-        "extra": ["art/cloud-model.glb", "打开 GLB 模型"]
+        "extra": [
+          "art/cloud-model.glb",
+          "打开 GLB 模型"
+        ]
       },
       {
         "id": "design-toy",
@@ -358,9 +483,141 @@ const workGroups = [
       }
     ]
   },
-  {"id":"kits","title":"教程与素材","note":"此前制作的实操内容、剪辑风格包与图纸。","items":[{"id":"kit-01","title":"AI 会议纪要实操","note":"把零散会议素材整理成要点、行动项和待核对问题。","image":"art/kit-01.jpg","type":"art","cls":"poster"},{"id":"kit-02","title":"本地 AI 工作区实操","note":"从本地文件开始组织任务和交付结果。","image":"art/kit-02.jpg","type":"art","cls":"poster"},{"id":"kit-03","title":"AI 项目知识库实操","note":"搭建能追溯来源的项目资料库。","image":"art/kit-03.jpg","type":"art","cls":"poster"},{"id":"kit-04","title":"AI 表格经营小报实操","note":"把业务表格整理成可以复核的数据简报。","image":"art/kit-04.jpg","type":"art","cls":"poster"},{"id":"kit-05","title":"提示词实操小课","note":"把模糊要求转换为可验收任务。","image":"art/kit-05.jpg","type":"art","cls":"poster"},{"id":"kit-06","title":"剪映实操小课","note":"按步骤剪出一条竖屏口播。","image":"art/kit-06.jpg","type":"art","cls":"poster"},{"id":"kit-07","title":"手机摄影实操小课","note":"用构图、机位与用光让人像和景物更自然。","image":"art/kit-07.jpg","type":"art","cls":"poster"},{"id":"kit-08","title":"拼豆图纸","note":"示例含逐格图、配色和备料参考。","image":"art/kit-08.jpg","type":"art","cls":"poster"},{"id":"kit-11","title":"产品包装实操小课","note":"把产品事实整理成包装信息和商品话术。","image":"art/kit-11.jpg","type":"art","cls":"poster"},{"id":"kit-19","title":"Vibe 剪辑风格技能包","note":"知识口播、产品展示和活动快剪的风格参考与制作清单。","image":"art/kit-19.jpg","type":"art","cls":"poster","extra":["art/vibe-product.jpg","看产品展示版式"]}]}
+  {
+    "id": "kits",
+    "title": "教程与素材",
+    "note": "从任务、素材到交付的实操小课与制作参考。",
+    "items": [
+      {
+        "id": "kit-01",
+        "title": "AI 会议纪要实操",
+        "note": "把零散会议素材整理成要点、行动项和待核对问题。",
+        "image": "art/course-01.jpg",
+        "type": "art",
+        "cls": "course-art",
+        "cover": "会议纪要"
+      },
+      {
+        "id": "kit-02",
+        "title": "本地 AI 工作区实操",
+        "note": "从本地文件开始组织任务和交付结果。",
+        "image": "art/course-02.jpg",
+        "type": "art",
+        "cls": "course-art",
+        "cover": "本地 AI 工作区"
+      },
+      {
+        "id": "kit-03",
+        "title": "AI 项目知识库实操",
+        "note": "搭建能追溯来源的项目资料库。",
+        "image": "art/course-03.jpg",
+        "type": "art",
+        "cls": "course-art",
+        "cover": "项目知识库"
+      },
+      {
+        "id": "kit-04",
+        "title": "AI 表格经营小报实操",
+        "note": "把业务表格整理成可以复核的数据简报。",
+        "image": "art/course-04.jpg",
+        "type": "art",
+        "cls": "course-art",
+        "cover": "表格经营小报"
+      },
+      {
+        "id": "kit-05",
+        "title": "提示词实操小课",
+        "note": "把模糊要求转换为可验收任务。",
+        "image": "art/course-05.jpg",
+        "type": "art",
+        "cls": "course-art",
+        "cover": "提示词实操"
+      },
+      {
+        "id": "kit-06",
+        "title": "剪映实操小课",
+        "note": "按步骤剪出一条竖屏口播。",
+        "image": "art/course-06.jpg",
+        "type": "art",
+        "cls": "course-art",
+        "cover": "剪映实操"
+      },
+      {
+        "id": "kit-07",
+        "title": "手机摄影实操小课",
+        "note": "用构图、机位与用光让人像和景物更自然。",
+        "image": "art/course-07.jpg",
+        "type": "art",
+        "cls": "course-art",
+        "cover": "手机摄影"
+      },
+      {
+        "id": "kit-08",
+        "title": "拼豆图纸",
+        "note": "示例含逐格图、配色和备料参考。",
+        "image": "art/kit-08.jpg",
+        "type": "art",
+        "cls": "poster"
+      },
+      {
+        "id": "kit-11",
+        "title": "产品包装实操小课",
+        "note": "把产品事实整理成包装信息和商品话术。",
+        "image": "art/course-11.jpg",
+        "type": "art",
+        "cls": "course-art",
+        "cover": "产品包装"
+      },
+      {
+        "id": "kit-19",
+        "title": "Vibe 剪辑风格技能包",
+        "note": "知识口播、产品展示和活动快剪的风格参考与制作清单。",
+        "image": "art/kit-19.jpg",
+        "type": "art",
+        "cls": "poster",
+        "extra": [
+          "art/vibe-product.jpg",
+          "看产品展示版式"
+        ]
+      }
+    ]
+  }
 ];
 const videoGroups = [
+  {
+    "id": "project-seedance",
+    "title": "Seedance 视频样片",
+    "note": "短视频效果与中英文提示词。",
+    "items": [
+      {
+        "id": "video-seedance-y2k",
+        "title": "Y2K 美妆随拍",
+        "note": "用户提供的参考样片。可看片，也可打开提示词。",
+        "type": "video",
+        "image": "video/seedance-y2k.jpg",
+        "url": "video/seedance-y2k.mp4",
+        "extra": [
+          "demos/seedance-y2k.html",
+          "看提示词"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "project-vibe",
+    "title": "Vibe 剪辑",
+    "note": "品牌短片与动态排版。",
+    "items": [
+      {
+        "id": "video-cape-vibe",
+        "title": "岬光 GT｜海岸概念片",
+        "note": "12 秒静音样片。从全景到灯带特写，用镜头推进和文字动效展示概念车。",
+        "type": "video",
+        "image": "video/cape-vibe.jpg",
+        "url": "video/cape-vibe.mp4"
+      }
+    ]
+  },
   {
     "id": "project-blender",
     "title": "脑内小剧场｜人类使用说明书",
@@ -379,23 +636,31 @@ const videoGroups = [
   {
     "id": "project-workbuddy",
     "title": "WorkBuddy 办公实战系列",
-    "note": "实机录屏与操作教学",
+    "note": "Claude 版 · 横版实机教学",
     "items": [
       {
         "id": "video-workbuddy-01",
         "title": "五天记录写成周报",
-        "note": "整理素材、生成周报和复核结果。",
+        "note": "Claude 版第 1 集：整理五天记录并生成周报。",
         "image": "video/workbuddy-01.png",
         "url": "video/workbuddy-01.mp4",
         "type": "video"
       },
       {
-        "id": "video-workbuddy-05",
-        "title": "两版文档怎么对比",
-        "note": "对比前后版本的中段演示。",
-        "image": "video/workbuddy-05.png",
-        "url": "video/workbuddy-05.mp4",
-        "type": "video"
+        "id": "video-workbuddy-claude-02",
+        "title": "会议随手记转待办表",
+        "note": "Claude 版第 2 集：把会议记录转换为待办表。",
+        "type": "video",
+        "image": "video/workbuddy-claude-02.jpg",
+        "url": "video/workbuddy-claude-02.mp4"
+      },
+      {
+        "id": "video-workbuddy-claude-04",
+        "title": "Excel 表格清洗",
+        "note": "Claude 版第 4 集：表格整理与清洗样片。",
+        "type": "video",
+        "image": "video/workbuddy-claude-04.jpg",
+        "url": "video/workbuddy-claude-04.mp4"
       }
     ]
   },
@@ -425,23 +690,15 @@ const videoGroups = [
   {
     "id": "project-axin",
     "title": "阿信的 AI 世界",
-    "note": "真人口播与章节设计",
+    "note": "Claude Cowork 剪辑流程 · 真人口播",
     "items": [
       {
-        "id": "video-axin-tools",
-        "title": "工具怎么用进视频",
-        "note": "暖色纸面、手绘字卡与真人讲述。",
-        "image": "video/axin-tools.png",
-        "url": "video/axin-tools.mp4",
-        "type": "video"
-      },
-      {
-        "id": "video-axin-remote",
-        "title": "UU 远程",
-        "note": "真人讲解配实机示范。",
-        "image": "video/axin-remote.png",
-        "url": "video/axin-remote.mp4",
-        "type": "video"
+        "id": "video-axin-claude-first",
+        "title": "四个 AI Skill",
+        "note": "真人口播、对照卡片与工具展示。选自首条成片 v2。",
+        "type": "video",
+        "image": "video/axin-claude-first.jpg",
+        "url": "video/axin-claude-first.mp4"
       }
     ]
   },
@@ -503,21 +760,6 @@ const videoGroups = [
         "note": "角色动画与粤语对白。",
         "image": "video/claude-aunt.png",
         "url": "video/claude-aunt.mp4",
-        "type": "video"
-      }
-    ]
-  },
-  {
-    "id": "project-short",
-    "title": "其他视频样片",
-    "note": "知识短视频与 Vibe 剪辑展示",
-    "items": [
-      {
-        "id": "video-lighting-video",
-        "title": "同一只杯子换盏灯",
-        "note": "18 秒知识短视频，展示运镜和字幕。",
-        "image": "art/lighting-video.png",
-        "url": "video/lighting-video.mp4",
         "type": "video"
       }
     ]
