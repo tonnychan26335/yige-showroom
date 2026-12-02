@@ -19,17 +19,14 @@ function compactVideoPath(entry) {
 
 function renderVideo(entry) {
   const compact = compactVideoPath(entry);
-  const mobile = matchMedia('(max-width: 750px)').matches || /MicroMessenger/i.test(navigator.userAgent);
+  const source = compact ? compact+'.mp4' : entry.url;
   const video = document.createElement('video');
   const status = document.querySelector('#preview-video-status');
-  let usingCompact = Boolean(mobile && compact);
   let waitTimer;
 
   video.controls = true;
   video.playsInline = true;
-  video.preload = 'metadata';
   video.poster = compact ? compact+'.jpg' : entry.image;
-  video.src = usingCompact ? compact+'.mp4' : entry.url;
   video.setAttribute('aria-label',entry.title);
   previewMedia.replaceChildren(video);
 
@@ -42,48 +39,34 @@ function renderVideo(entry) {
     clearTimeout(waitTimer);
     waitTimer = undefined;
   }
-  function recoverPlayback() {
-    if (!video.isConnected) return;
+  function showSlowPlayback() {
     clearWait();
-    if (!compact || usingCompact) {
-      showStatus('视频加载较慢。可直接打开视频，微信里也可以用右上角菜单切换到浏览器播放。');
-      return;
-    }
-    usingCompact = true;
-    const resume = !video.paused;
-    const position = video.currentTime;
-    if (position > 0) {
-      video.addEventListener('loadedmetadata',() => {
-        if (Number.isFinite(video.duration)) video.currentTime = Math.min(position,video.duration);
-      },{once:true});
-    }
-    video.src = compact+'.mp4';
-    showStatus('原画质加载较慢，正在切换到轻量版。');
-    if (resume) video.play().catch(() => {});
-    waitForPlayback();
+    showStatus('视频加载较慢。可点「直接打开视频」继续观看。');
   }
   function waitForPlayback() {
     if (waitTimer || !video.isConnected) return;
+    showStatus('正在加载视频…');
     waitTimer = setTimeout(() => {
-      waitTimer = undefined;
-      const minimumReady = video.paused ? 1 : 3;
-      if (video.readyState < minimumReady) recoverPlayback();
-    },6500);
+      if (video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) showSlowPlayback();
+      else playbackReady();
+    },5500);
   }
   function playbackReady() {
     clearWait();
     if (video.isConnected) status.hidden = true;
   }
 
-  video.addEventListener('play',waitForPlayback);
   video.addEventListener('waiting',waitForPlayback);
-  video.addEventListener('stalled',waitForPlayback);
-  video.addEventListener('error',recoverPlayback);
-  video.addEventListener('loadedmetadata',() => {
-    if (video.paused) playbackReady();
-  });
+  video.addEventListener('error',showSlowPlayback);
   video.addEventListener('playing',playbackReady);
+  video.src = source;
   waitForPlayback();
+  video.play().catch(error => {
+    if (error.name === 'NotAllowedError') {
+      clearWait();
+      showStatus('点播放器上的播放键开始观看。');
+    }
+  });
 }
 
 function card(entry,groupId) {
@@ -173,9 +156,7 @@ function openPreview(entry) {
   document.querySelector('#preview-note').textContent = credit ? entry.note+' '+credit : entry.note;
   if (entry.gallery) {
     renderScreenshotGallery(entry);
-  } else if (entry.type === 'video') {
-    renderVideo(entry);
-  } else {
+  } else if (entry.type !== 'video') {
     previewMedia.innerHTML=entry.cover?'<div class="expanded-course"><img src="'+entry.image+'" alt=""><span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span></div>':'<a href="'+entry.image+'" target="_blank" rel="noopener" aria-label="新窗口打开高清图"><img src="'+entry.image+'" alt="'+entry.title+'"></a>';
   }
   const actions = document.querySelector('#preview-actions');
@@ -189,6 +170,7 @@ function openPreview(entry) {
   }
   renderReferences();
   preview.showModal();
+  if (entry.type === 'video') renderVideo(entry);
 }
 
 
