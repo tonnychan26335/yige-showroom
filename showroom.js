@@ -1,0 +1,95 @@
+'use strict';
+const index = new Map([...workGroups, ...videoGroups].flatMap(group=>group.items).map(entry=>[entry.id,entry]));
+const preview = document.querySelector('#preview');
+const previewMedia = document.querySelector('#preview-media');
+const styleText = document.querySelector('#style-text');
+const goalText = document.querySelector('#goal-text');
+const copyStatus = document.querySelector('#copy-status');
+const copyText = document.querySelector('#copy-text');
+
+function button(label,field,id,css='') {
+  return '<button type="button" class="button '+css+'" data-'+field+'="'+id+'">'+label+'</button>';
+}
+function link(label,url,opts='') {
+  return '<a href="'+url+'" class="button" target="_blank" rel="noopener" '+opts+'>'+label+'</a>';
+}
+function card(entry) {
+  let visual;
+  if (entry.type === 'web' && !entry.image) {
+    visual = '<div class="screen iframe"><iframe loading="lazy" src="'+entry.url+'" title="'+entry.title+'页面缩图" tabindex="-1" inert></iframe></div>';
+  } else {
+    const cover = '<img src="'+entry.image+'" alt="" loading="lazy" decoding="async">';
+    if (entry.type === 'web' || entry.type === 'ppt') {
+      visual = '<a class="screen '+(entry.type==='web'?'photo':'')+'" href="'+(entry.preview||entry.url)+'" target="_blank" rel="noopener" aria-label="打开'+entry.title+'">'+cover+'</a>';
+    } else {
+      visual = '<button type="button" class="screen '+(entry.cls||'')+'" data-view="'+entry.id+'" aria-label="查看'+entry.title+'">'+cover+'</button>';
+    }
+  }
+  let primary;
+  if (entry.type === 'web') primary=link('打开演示',entry.url);
+  if (entry.type === 'ppt') primary=link('查看 PDF',entry.preview)+link('下载 PPTX',entry.url,'download');
+  if (entry.type === 'art') primary=button('查看原图','view',entry.id);
+  if (entry.type === 'video') primary=button('播放片段','view',entry.id);
+  return '<article class="product">'+visual+'<div class="product-text"><h4>'+entry.title+'</h4><p>'+entry.note+'</p><div class="actions">'+primary+
+    (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选此样式','choose',entry.id,'choose')+'</div></div></article>';
+}
+function render(groups, jumps, sections) {
+  document.getElementById(jumps).innerHTML=groups.map(g=>'<a href="#'+g.id+'">'+g.title+'</a>').join('');
+  document.getElementById(sections).innerHTML=groups.map(g=>'<section class="group" id="'+g.id+'"><h3>'+g.title+'</h3>'+
+    (g.note?'<p class="group-note">'+g.note+'</p>':'')+'<div class="cards">'+g.items.map(card).join('')+'</div></section>').join('');
+}
+function openPreview(entry) {
+  document.querySelector('#preview-title').textContent=entry.title;
+  document.querySelector('#preview-note').textContent=entry.note;
+  if (entry.type === 'video') {
+    previewMedia.innerHTML='<video controls playsinline preload="metadata" poster="'+entry.image+'" src="'+entry.url+'"></video>';
+  } else {
+    previewMedia.innerHTML='<a href="'+entry.image+'" target="_blank" rel="noopener" aria-label="新窗口打开高清图"><img src="'+entry.image+'" alt="'+entry.title+'"></a>';
+  }
+  preview.showModal();
+}
+
+document.addEventListener('click',event=>{
+  const target=event.target.closest('[data-view],[data-choose]');
+  if (!target) return;
+  const entry=index.get(target.dataset.view||target.dataset.choose);
+  if (!entry) return;
+  if (target.dataset.view) openPreview(entry);
+  if (target.dataset.choose) {
+    styleText.value=entry.title;
+    location.hash='custom';
+    goalText.focus({preventScroll:true});
+  }
+});
+
+document.querySelector('#close-preview').addEventListener('click',()=>preview.close());
+preview.addEventListener('close',()=>previewMedia.replaceChildren());
+document.querySelector('#copy-request').addEventListener('click',async()=>{
+  const choice=styleText.value.trim();
+  const goal=goalText.value.trim();
+  if (!choice&&!goal) {
+    copyStatus.textContent='加一个参考作品或填写你想做的内容。';
+    return;
+  }
+  const request=['一格造物所 定制需求',choice?'参考作品 '+choice:'',goal?'希望制作 '+goal:''].filter(Boolean).join('\n');
+  try {
+    await navigator.clipboard.writeText(request);
+    copyText.hidden=true;
+    copyStatus.textContent='已复制，可以粘贴到与你沟通的平台。';
+  } catch {
+    copyText.value=request;
+    copyText.hidden=false;
+    copyText.select();
+    copyStatus.textContent='文字已选中，可以手动复制。';
+  }
+});
+
+render(workGroups,'work-jumps','work-sections');
+render(videoGroups,'video-jumps','video-sections');
+const observer = new ResizeObserver(records=>{
+  for(const record of records) {
+    const frame=record.target.querySelector('iframe');
+    if(frame) frame.style.transform='scale('+record.contentRect.width/940+')';
+  }
+});
+document.querySelectorAll('.screen.iframe').forEach(card=>observer.observe(card));

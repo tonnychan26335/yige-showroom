@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="一格造物所原创作品展厅。打开网站演示、下载 PPT 样件、浏览海报、产品视觉与视频项目。">
+  <meta name="theme-color" content="#edf2f1"><title>一格造物所｜原创作品展厅</title>
+  <link rel="stylesheet" href="showroom.css"><script src="products.js" defer></script><script src="showroom.js" defer></script>
+</head>
+<body>
+  <a href="#works" class="skip">跳至作品</a>
+  <header class="masthead">
+    <div class="shell mast-row">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>一格造物所</a>
+      <nav aria-label="主导航"><a href="#works">原创作品</a><a href="#video">视频项目</a><a href="#custom">定制服务</a></nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">打开成品，<br>再决定做什么。</h1>
+        <p>试用原创网站，下载可编辑 PPT，查看海报、产品视觉和视频样片。</p>
+        <a class="button primary" href="#works">浏览原创作品</a>
+      </div>
+      <a class="hero-work" href="art/spring.png" target="_blank" rel="noopener">
+        <div class="hero-image"><img src="art/spring.png" alt="鹭岛春潮，厦门春日漫游海报" fetchpriority="high"></div>
+        <div class="hero-cap"><strong>鹭岛春潮</strong><span>城市主题海报 · 查看原图</span></div>
+      </a>
+    </section>
+    <section class="shell works" id="works" aria-labelledby="works-title">
+      <header class="section-head"><h2 id="works-title">原创作品</h2><p>选一类，直接看成品。</p></header>
+      <nav class="jumps" id="work-jumps" aria-label="作品分类"></nav>
+      <div id="work-sections"></div>
+      <noscript><p>请启用 JavaScript 以浏览全部作品。</p></noscript>
+    </section>
+    <section class="shell works" id="video" aria-labelledby="video-title">
+      <header class="section-head"><h2 id="video-title">视频项目</h2><p>按项目播放片段，查看成片的画面、节奏和表达方式。</p></header>
+      <nav class="jumps" id="video-jumps" aria-label="视频项目"></nav>
+      <div id="video-sections"></div>
+    </section>
+    <section class="custom" id="custom" aria-labelledby="custom-title">
+      <div class="shell custom-grid">
+        <div><h2 id="custom-title">有自己的主题？</h2><p>先从展厅选参考，再把你的用途、素材和交付日期整理成一份定制需求。</p></div>
+        <div class="custom-form">
+          <label for="style-text">参考作品</label><input id="style-text" placeholder="填写作品名，或从上面选一个">
+          <label for="goal-text">你想做的内容</label><textarea id="goal-text" rows="3" placeholder="例如：把厦门海报的画面换成泉州，用在活动宣传。"></textarea>
+          <button class="button primary" id="copy-request" type="button">复制定制需求</button> <a class="button" href="https://www.goofish.com/item?id=1104811772026" target="_blank" rel="noopener noreferrer">在闲鱼沟通</a><p id="copy-status" role="status"></p>
+          <textarea id="copy-text" rows="4" aria-label="复制用的需求内容" readonly hidden></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><strong>一格造物所</strong><p>展厅内的品牌、产品和数据示例用于展示设计与制作能力。</p><a href="#top">回到顶部</a></footer>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="dialog-head"><h2 id="preview-title"></h2><button type="button" id="close-preview" aria-label="关闭预览">×</button></div>
+    <div id="preview-media"></div>
+    <p id="preview-note"></p>
+  </dialog>
+</body></html>
