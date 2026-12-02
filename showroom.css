@@ -30,3 +30,5 @@ dialog{color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:0
 .screenshot-controls .button{min-height:36px;font-size:.86rem}
 .screenshot-controls [aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}
 .screenshot-gallery>a{display:block}
+
+#preview-media .screenshot-gallery img{width:auto;max-width:100%;margin-inline:auto}

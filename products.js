@@ -29,7 +29,7 @@ const workGroups = [
       {
         "id": "project-stock-demo",
         "title": "股票工作台｜A 股研究台",
-        "note": "Claude 版。2026 年 12 月 2 日的实机截图，含今日复盘、板块涨跌与异动、盘中策略。",
+        "note": "Claude 版。2026 年 12 月 2 日的实机截图，含今日复盘、板块涨跌与异动、盘中策略和桌面提醒。",
         "type": "art",
         "cls": "photo",
         "image": "art/stock-live-today.png",
@@ -46,6 +46,10 @@ const workGroups = [
           {
             "label": "盘中策略",
             "image": "art/stock-live-intraday.png"
+          },
+          {
+            "label": "桌面提醒",
+            "image": "art/stock-live-alert.png"
           }
         ]
       },
