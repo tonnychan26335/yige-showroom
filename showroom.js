@@ -39,10 +39,46 @@ function render(groups, jumps, sections, credit = '') {
   document.getElementById(sections).innerHTML=groups.map(g=>'<section class="group" id="'+g.id+'"><h3>'+g.title+'</h3>'+
     (g.note?'<p class="group-note">'+g.note+'</p>':'')+(credit?'<p class="creation-credit">'+credit+'</p>':'')+'<div class="cards">'+g.items.map(card).join('')+'</div></section>').join('');
 }
+function renderScreenshotGallery(entry) {
+  const gallery = document.createElement('div');
+  gallery.className = 'screenshot-gallery';
+  const controls = document.createElement('div');
+  controls.className = 'screenshot-controls';
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','切换实机截图');
+  const fullImage = document.createElement('a');
+  fullImage.target = '_blank';
+  fullImage.rel = 'noopener';
+  const image = document.createElement('img');
+  fullImage.append(image);
+  const choices = entry.gallery.map((screen, position) => {
+    const choice = document.createElement('button');
+    choice.type = 'button';
+    choice.className = 'button';
+    choice.textContent = screen.label;
+    choice.addEventListener('click', () => showScreen(position));
+    return choice;
+  });
+  function showScreen(position) {
+    const screen = entry.gallery[position];
+    image.src = screen.image;
+    image.alt = entry.title+' · '+screen.label;
+    fullImage.href = screen.image;
+    fullImage.setAttribute('aria-label','新窗口打开'+screen.label+'原图');
+    choices.forEach((choice, index) => choice.setAttribute('aria-pressed', String(index === position)));
+  }
+  controls.append(...choices);
+  gallery.append(controls,fullImage);
+  showScreen(0);
+  previewMedia.replaceChildren(gallery);
+}
+
 function openPreview(entry) {
   document.querySelector('#preview-title').textContent=entry.title;
   document.querySelector('#preview-note').textContent=entry.note+(entry.type==='video'?' '+videoCredit:'');
-  if (entry.type === 'video') {
+  if (entry.gallery) {
+    renderScreenshotGallery(entry);
+  } else if (entry.type === 'video') {
     previewMedia.innerHTML='<video controls playsinline preload="metadata" poster="'+entry.image+'" src="'+entry.url+'"></video>';
   } else {
     previewMedia.innerHTML=entry.cover?'<div class="expanded-course"><img src="'+entry.image+'" alt=""><span class="course-title"><small>一格实操课</small><strong>'+entry.cover+'</strong></span></div>':'<a href="'+entry.image+'" target="_blank" rel="noopener" aria-label="新窗口打开高清图"><img src="'+entry.image+'" alt="'+entry.title+'"></a>';

@@ -28,12 +28,26 @@ const workGroups = [
       },
       {
         "id": "project-stock-demo",
-        "title": "股票工作台",
-        "note": "试切换虚构标的，查看模拟分时图和观察条件。",
-        "type": "web",
-        "url": "demos/stock-workbench.html",
-        "image": "art/preview-market.jpg",
-        "action": "试用研究台"
+        "title": "股票工作台｜A 股研究台",
+        "note": "Claude 版。2026 年 12 月 2 日的实机截图，含今日复盘、板块涨跌与异动、盘中策略。",
+        "type": "art",
+        "cls": "photo",
+        "image": "art/stock-live-today.png",
+        "action": "看实机截图",
+        "gallery": [
+          {
+            "label": "今日",
+            "image": "art/stock-live-today.png"
+          },
+          {
+            "label": "板块",
+            "image": "art/stock-live-sectors.png"
+          },
+          {
+            "label": "盘中策略",
+            "image": "art/stock-live-intraday.png"
+          }
+        ]
       },
       {
         "id": "project-voice-demo",
