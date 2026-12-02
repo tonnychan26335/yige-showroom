@@ -28,7 +28,7 @@ function card(entry) {
   let primary;
   if (entry.type === 'web') primary=link(entry.action||'打开演示',entry.url);
   if (entry.type === 'ppt') primary=link('查看 PDF',entry.preview)+link('下载 PPTX',entry.url,'download');
-  if (entry.type === 'art') primary=button(entry.cover?'查看封面':'查看原图','view',entry.id);
+  if (entry.type === 'art') primary=button(entry.action||(entry.cover?'查看封面':'查看原图'),'view',entry.id);
   if (entry.type === 'video') primary=button('播放片段','view',entry.id);
   return '<article class="product">'+visual+'<div class="product-text"><h4>'+entry.title+'</h4><p>'+entry.note+'</p><div class="actions">'+primary+
     (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选此样式','choose',entry.id,'choose')+'</div></div></article>';

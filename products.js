@@ -8,19 +8,23 @@ const workGroups = [
       {
         "id": "project-leads-demo",
         "title": "找客工作台",
-        "note": "试用线索搜索、复核与 CSV 导出。线索为虚构演示数据。",
-        "type": "web",
-        "url": "demos/lead-workbench.html",
-        "image": "art/preview-leads.jpg",
-        "action": "试用工作台"
+        "note": "原工作台实机截图，使用演示线索，展示筛选、需求证据和跟进状态。",
+        "type": "art",
+        "cls": "photo",
+        "image": "art/lead-workbench-live.jpg",
+        "action": "看实机线索页",
+        "extra": [
+          "art/lead-workbench-overview.jpg",
+          "看工作台总览"
+        ]
       },
       {
         "id": "project-tree-demo",
-        "title": "电子圣诞树",
-        "note": "看原项目的粒子圣诞树与光影动画。",
+        "title": "电子圣诞树｜照片星海",
+        "note": "最新版完整演示，包含粒子树、礼盒、星光信封与照片展开。",
         "type": "video",
-        "url": "video/christmas-tree.mp4",
-        "image": "video/christmas-tree.jpg"
+        "url": "video/christmas-photo-galaxy.mp4",
+        "image": "video/christmas-photo-galaxy.jpg"
       },
       {
         "id": "project-stock-demo",
