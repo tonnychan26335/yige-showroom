@@ -17,6 +17,10 @@ function compactVideoPath(entry) {
   return entry.mobile ? 'video/mobile/'+entry.id : '';
 }
 
+function bilibiliLink(entry) {
+  return entry.bilibili ? link('B 站看成片','https://www.bilibili.com/video/'+entry.bilibili+'/','data-playback="bilibili"') : '';
+}
+
 function renderVideo(entry) {
   const compact = compactVideoPath(entry);
   const source = compact ? compact+'.mp4' : entry.url;
@@ -41,7 +45,7 @@ function renderVideo(entry) {
   }
   function showSlowPlayback() {
     clearWait();
-    showStatus('视频加载较慢。可点「直接打开视频」继续观看。');
+    showStatus(entry.bilibili ? '视频加载较慢。可点「B 站看成片」继续观看。' : '视频加载较慢。可点「直接打开视频」继续观看。');
   }
   function waitForPlayback() {
     if (waitTimer || !video.isConnected) return;
@@ -86,7 +90,7 @@ function card(entry,groupId) {
   if (entry.type === 'web') primary=link(entry.action||'打开演示',entry.url);
   if (entry.type === 'ppt') primary=link('查看 PDF',entry.preview)+link('下载 PPTX',entry.url,'download');
   if (entry.type === 'art') primary=button(entry.action||(entry.cover?'查看封面':'查看原图'),'view',entry.id);
-  if (entry.type === 'video') primary=button('播放片段','view',entry.id);
+  if (entry.type === 'video') primary=bilibiliLink(entry)+button('播放片段','view',entry.id);
   return '<article class="product" data-entry="'+entry.id+'" data-type="'+entry.type+'" data-group="'+groupId+'"><div class="display-frame">'+visual+'</div>'+'<div class="product-text"><h4>'+entry.title+'</h4><p>'+entry.note+'</p><div class="actions">'+primary+
     (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选参考','choose',entry.id,'choose')+'</div></div></article>';
 }
@@ -161,7 +165,7 @@ function openPreview(entry) {
   }
   const actions = document.querySelector('#preview-actions');
   const compact = compactVideoPath(entry);
-  actions.innerHTML = button('选参考','choose',entry.id);
+  actions.innerHTML = bilibiliLink(entry)+button('选参考','choose',entry.id);
   if (entry.type === 'video') {
     actions.innerHTML += link('直接打开视频',compact ? compact+'.mp4' : entry.url);
     if (compact) actions.innerHTML += link('打开原画质',entry.url);
@@ -271,7 +275,7 @@ function applySearch() {
       let groupMatches = 0;
       group.querySelectorAll('.product[data-entry]').forEach(product=>{
         const entry = index.get(product.dataset.entry);
-        const searchable = [entry.title,entry.note,entry.cover,groupTitles.get(group.id)].filter(Boolean).join(' ').toLocaleLowerCase();
+        const searchable = [entry.title,entry.originalTitle,entry.note,entry.cover,groupTitles.get(group.id)].filter(Boolean).join(' ').toLocaleLowerCase();
         const found = words.every(word=>searchable.includes(word));
         product.hidden = !found;
         if (found) groupMatches++;
