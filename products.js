@@ -817,7 +817,7 @@ const videoGroups = [
     "id": "project-famous-paintings",
     "title": "名画里的故事",
     "note": "从一幅名画的真实背景出发，接一个想象的短故事。",
-    "credit": "选题、稿件、审片与返修由本人把关；旁白为本人克隆声线，画面由 AI 辅助制作，配乐为代码合成的原创曲。",
+    "credit": "选题、稿件、审片与返修由本人把关；旁白为克隆音色，画面由 AI 辅助制作，配乐为代码合成的原创曲。",
     "items": [
       {
         "id": "video-starry-night-lamp",
