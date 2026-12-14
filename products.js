@@ -85,6 +85,47 @@ const workGroups = [
     ]
   },
   {
+    "id": "interactive",
+    "title": "网站交互设计",
+    "note": "《倒放一场雨》Rain in Reverse：能亲手倒放时间的三维互动电影。在线体验 <a href=\"https://tonnychan26335.github.io/yige-showroom/demos/rain-in-reverse.html\" target=\"_blank\" rel=\"noopener\">tonnychan26335.github.io/yige-showroom/demos/rain-in-reverse.html</a>",
+    "credit": "创意方向、互动玩法、审片与返修由本人把关，场景、交互和音画借助 AI 以 Three.js 代码实现。",
+    "items": [
+      {
+        "id": "interactive-rain-in-reverse",
+        "title": "倒放一场雨｜互动电影网页",
+        "note": "凌晨 2:17，末班车沉了。在车窗上敲出节奏，向左拖动让雨升回夜空、整座城退回 42 秒前，再跟着红衣人走进钟面。无旁白，结尾会用你敲过的节奏回应你。电脑横屏、戴耳机体验更好。",
+        "type": "web",
+        "url": "demos/rain-in-reverse.html",
+        "image": "video/rain-in-reverse.jpg",
+        "action": "打开互动电影",
+        "extra": [
+          "demos/rain-in-reverse-mobile.html",
+          "打开手机版"
+        ]
+      },
+      {
+        "id": "video-rain-in-reverse-trailer-30s",
+        "title": "倒放一场雨｜宣发片 30 秒版",
+        "originalTitle": "Rain in Reverse 短预告",
+        "note": "整座城都在倒退，为什么只有他在往前走？30 秒短预告，镜头从三维场景逐帧渲染。",
+        "type": "video",
+        "image": "video/rain-in-reverse-trailer-30s.jpg",
+        "url": "video/rain-in-reverse-trailer-30s.mp4",
+        "credit": "无旁白，实录雨声与配乐；网页播放为 1080p 压缩版。"
+      },
+      {
+        "id": "video-rain-in-reverse-trailer-long",
+        "title": "倒放一场雨｜宣发片长版",
+        "originalTitle": "Rain in Reverse 长预告",
+        "note": "约 1 分 31 秒长预告：敲窗、时间倒流、碎玻璃飞回窗框、出租车落回地面，交代完整悬念。",
+        "type": "video",
+        "image": "video/rain-in-reverse-trailer-long.jpg",
+        "url": "video/rain-in-reverse-trailer-long.mp4",
+        "credit": "无旁白，实录雨声与配乐；网页播放为 1080p 压缩版。"
+      }
+    ]
+  },
+  {
     "id": "web",
     "title": "网站",
     "note": "每个都可以直接试用。",
@@ -772,6 +813,23 @@ const workGroups = [
   }
 ];
 const videoGroups = [
+  {
+    "id": "project-famous-paintings",
+    "title": "名画里的故事",
+    "note": "从一幅名画的真实背景出发，接一个想象的短故事。",
+    "credit": "选题、稿件、审片与返修由本人把关；旁白为本人克隆声线，画面由 AI 辅助制作，配乐为代码合成的原创曲。",
+    "items": [
+      {
+        "id": "video-starry-night-lamp",
+        "title": "《星月夜》里，有一盏灯在等人回家｜留一盏灯",
+        "originalTitle": "留一盏灯｜星月夜",
+        "note": "90 秒竖屏旁白短片。前半段讲梵高画《星月夜》的真事，从“我常想”开始是一个想象的晚归故事，结尾回到原画。",
+        "type": "video",
+        "image": "video/starry-night-lamp.jpg",
+        "url": "video/starry-night-lamp.mp4"
+      }
+    ]
+  },
   {
     "id": "project-minimax-local",
     "title": "MiniMax 本地部署",

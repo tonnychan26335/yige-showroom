@@ -95,7 +95,7 @@ function card(entry,groupId) {
     (entry.extra?link(entry.extra[1],entry.extra[0]):'')+button('选参考','choose',entry.id,'choose')+'</div></div></article>';
 }
 const videoCredit = '选题、口播、剪辑、成片与发布均由本人完成。';
-const videoCredits = new Map(videoGroups.flatMap(group =>
+const videoCredits = new Map([...workGroups, ...videoGroups].flatMap(group =>
   group.items.map(entry => [entry.id, entry.credit ?? group.credit ?? videoCredit])
 ));
 function render(groups, jumps, sections, credit = '') {
