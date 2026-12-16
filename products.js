@@ -6,6 +6,15 @@ const workGroups = [
     "note": "可以试操作、看实机片段或试听的项目。",
     "items": [
       {
+        "id": "project-relay-workbench",
+        "title": "Relay Workbench｜本地创作接力工作台",
+        "note": "原生 Windows 桌面应用的开源预览。用 5 秒合成样片演示分工、定向交接、音频与配乐并行、人工验收和本地导出。默认不调用外部模型、不自动发布；真实创作素材不随示例分发。",
+        "type": "web",
+        "url": "https://github.com/tonnychan26335/relay-workbench",
+        "image": "art/relay-workbench-preview.svg",
+        "action": "查看 GitHub 源码"
+      },
+      {
         "id": "project-minimax-witness",
         "title": "MiniMax H3 本地部署｜《见证人》",
         "note": "Codex × 本地 MiniMax H3 的原创样片。个人独立打磨，从分镜、生成到配音和混音，本地生成与后期无按次费用。",
